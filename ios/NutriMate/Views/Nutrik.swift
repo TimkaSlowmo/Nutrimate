@@ -97,7 +97,7 @@ struct NutrikPainter {
         case .run: bob = abs(sin(t * 9)) * -3.5
         case .cheer: bob = abs(sin(t * 5)) * -6
         case .fall: bob = 0
-        default: bob = abs(sin(t * 2.6)) * -2.2
+        default: bob = (sin(t * 2.2) + 1) * -0.7   // спокойное дыхание без рывков
         }
         func p(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: ox + x * s, y: oy + (y + bob) * s) }
         func pf(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: ox + x * s, y: oy + y * s) } // без подпрыгивания
@@ -237,9 +237,9 @@ struct NutrikPainter {
         bangs.move(to: p(25, 36))
         bangs.addQuadCurve(to: p(50, 16), control: p(26, 15))
         bangs.addQuadCurve(to: p(75, 36), control: p(74, 15))
-        bangs.addLine(to: p(70, 31)); bangs.addLine(to: p(65, 35)); bangs.addLine(to: p(59, 29))
-        bangs.addLine(to: p(52, 34)); bangs.addLine(to: p(45, 28)); bangs.addLine(to: p(38, 34))
-        bangs.addLine(to: p(32, 29)); bangs.closeSubpath()
+        bangs.addLine(to: p(70, 28)); bangs.addLine(to: p(65, 31.5)); bangs.addLine(to: p(59, 26))
+        bangs.addLine(to: p(52, 31)); bangs.addLine(to: p(45, 25.5)); bangs.addLine(to: p(38, 31))
+        bangs.addLine(to: p(32, 27)); bangs.closeSubpath()
         head.fill(bangs, with: .color(hair))
         // Пряди каре по бокам
         head.fill(Path(roundedRect: r(22, 30, 9, 32), cornerRadius: 4.5 * s), with: .color(hair))
@@ -283,6 +283,36 @@ struct NutrikPainter {
                 }
             }
         }
+        // Брови: выражение лица зависит от настроения (внутренний край, внешний край, выгиб — по высоте)
+        let raise = sin(t * 1.7) * 0.35
+        let brow: (inner: Double, outer: Double, arch: Double)
+        switch mood {
+        case .sad: brow = (33.4, 36.8, 0.2)                          // домиком
+        case .cheer: brow = (33.2, 34.0, -2.4)                       // высоко и дугой
+        case .wave: brow = (34.0 + raise, 34.6 + raise, -2.0)
+        case .talk: brow = (34.6 + sin(t * 5) * 0.7, 35.0 + sin(t * 5) * 0.7, -1.6)
+        case .eating: brow = (34.8, 35.0, -2.2)                      // довольный
+        case .run: brow = (36.6, 34.2, -0.6)                         // сосредоточен
+        case .fall: brow = (33.0, 36.0, -0.8)
+        case .sleepy: brow = (36.8, 37.2, -0.5)
+        case .happy: brow = (35.0 + raise, 35.6 + raise, -1.5)
+        }
+        let browColor = Color(hex: 0x5A3A34)
+        for (x, side) in [(39.0, -1.0), (61.0, 1.0)] {
+            // у упавшего одна бровь выше другой — растерянность
+            let lift = mood == .fall && side > 0 ? -2.0 : 0.0
+            let inner = p(x - side * 3.4, brow.inner + lift)
+            let outer = p(x + side * 3.8, brow.outer + lift)
+            var b = Path()
+            b.move(to: inner)
+            b.addQuadCurve(to: outer, control: p(x + side * 0.4, (brow.inner + brow.outer) / 2 + brow.arch + lift))
+            head.stroke(b, with: .color(browColor), style: StrokeStyle(lineWidth: 1.5 * s, lineCap: .round))
+        }
+        // Носик
+        var nose = Path()
+        nose.move(to: p(49.2, 50.2)); nose.addQuadCurve(to: p(50.8, 50.2), control: p(50, 51.4))
+        head.stroke(nose, with: .color(Color(hex: 0xC98B7A)), style: StrokeStyle(lineWidth: 1.0 * s, lineCap: .round))
+
         // Румянец
         head.fill(Path(ellipseIn: r(29, 50, 8, 4.5)), with: .color(blush.opacity(mood == .cheer ? 0.95 : 0.7)))
         head.fill(Path(ellipseIn: r(63, 50, 8, 4.5)), with: .color(blush.opacity(mood == .cheer ? 0.95 : 0.7)))
