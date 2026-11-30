@@ -17,6 +17,11 @@ from icons_f import *  # noqa: E402,F401,F403  — фрукты и ягоды
 from icons_g import *  # noqa: E402,F401,F403  — новые продукты
 from icons_h import *  # noqa: E402,F401,F403  — грибы, бобовые, крупы, паста, масла, сахар
 from icons_i import *  # noqa: E402,F401,F403  — мясо и птица
+from icons_j import *  # noqa: E402,F401,F403  — рыба по видам, консервы, икра
+from icons_k import *  # noqa: E402,F401,F403  — сыры, яйца, жиры, колбасы
+from icons_l import *  # noqa: E402,F401,F403  — орехи, семечки, консервы, банки
+from icons_m import *  # noqa: E402,F401,F403  — овощи, сухофрукты, пряности, тесто, мука
+from icons_n import *  # noqa: E402,F401,F403  — экзотика, травы, пряности, тренды
 
 
 def main(only=()):
