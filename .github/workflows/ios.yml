@@ -64,10 +64,18 @@ jobs:
         working-directory: ios
         run: |
           V=$(cat VERSION)
-          gh release delete ios-latest --yes --cleanup-tag || true
-          gh release create ios-latest NutriMate.ipa --target "$GITHUB_SHA" --latest=false \
-            --title "NutriMate iOS v$V" \
-            --notes "Unsigned build v$V ($(date -u +%Y-%m-%d)). Download NutriMate.ipa → Sideloadly (or AltStore) with your Apple ID → iPhone via cable. Installing on top keeps your data."
+          TITLE="NutriMate iOS v$V"
+          NOTES="Unsigned build v$V ($(date -u +%Y-%m-%d)). Download NutriMate.ipa → Sideloadly (or AltStore) with your Apple ID → iPhone via cable. Installing on top keeps your data."
+          # Релиз сначала никогда не удаляем: если публикация сорвётся, старая сборка останется доступной.
+          if gh release view ios-latest >/dev/null 2>&1; then
+            gh release upload ios-latest NutriMate.ipa --clobber
+            gh release edit ios-latest --title "$TITLE" --notes "$NOTES"
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/ios-latest" -f sha="$GITHUB_SHA" -F force=true >/dev/null || echo "::warning::could not move tag ios-latest"
+          else
+            # новый тег можно создать только на коммите с теми же workflow-файлами, что в main, — берём main
+            gh release create ios-latest NutriMate.ipa --target "$GITHUB_SHA" --latest=false --title "$TITLE" --notes "$NOTES" \
+              || gh release create ios-latest NutriMate.ipa --target main --latest=false --title "$TITLE" --notes "$NOTES"
+          fi
 
       # Копия в общий релиз `latest` (там же APK / Windows / macOS / Linux — см. apps.yml и README)
       - name: Copy NutriMate.ipa into release latest
