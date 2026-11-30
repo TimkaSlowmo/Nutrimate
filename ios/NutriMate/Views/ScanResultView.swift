@@ -145,7 +145,7 @@ struct ScanResultView: View {
                 HStack(spacing: 0) {
                     Button { setQty(f, r.qty - 1) } label: { Image(systemName: "minus").font(.headline).frame(width: 44, height: 40) }
                         .disabled(r.qty <= 1)
-                    Text("×\(r.qty)").font(.headline.weight(.bold)).monospacedDigit().frame(minWidth: 40)
+                    Text(PackInfo.of(f).countText(r.qty)).font(.headline.weight(.bold)).monospacedDigit().frame(minWidth: 56).lineLimit(1)
                     Button { setQty(f, r.qty + 1) } label: { Image(systemName: "plus").font(.headline).frame(width: 44, height: 40) }
                 }
                 .foregroundStyle(Color.burgundy)

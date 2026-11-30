@@ -79,6 +79,8 @@ struct HomeView: View {
                         }
                     }
 
+                    if NotifyAskCard.shouldShow(store.data) { NotifyAskCard() }
+
                     rescueCard
                     recipeOfDayCard
                     caloriesCard
@@ -287,8 +289,9 @@ struct PantryRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(N(item.name)).font(.body.weight(.semibold)).foregroundStyle(Color.burgundy).lineLimit(1)
-                    if item.qty > 1 {
-                        Text("×\(item.qty)")
+                    if item.qty > 1 || (item.packInfo.unit != .piece && item.packInfo.unit != .bunch) {
+                        Text(item.amountText)
+                            .lineLimit(1).fixedSize()
                             .font(.caption.weight(.bold).monospacedDigit())
                             .foregroundStyle(Color.cream)
                             .padding(.horizontal, 7).padding(.vertical, 2)
@@ -343,7 +346,7 @@ struct DiaryView: View {
                 }
                 Section(L("Food log")) {
                     if store.todayLog.isEmpty {
-                        Text(L("Nothing yet. Eat something from your fridge or log food in Search (long-press a product)."))
+                        Text(L("Nothing yet. Eat something from your fridge or long-press a product under \"Add\"."))
                             .foregroundStyle(.secondary)
                     }
                     ForEach(Array(store.todayLog.reversed())) { e in

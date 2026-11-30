@@ -66,6 +66,8 @@ struct ProfileView: View {
                         SettingsRow(icon: "hand.thumbsdown.fill", tint: Color(hex: 0x757575), title: L("Skipped in recipes"),
                                     value: store.data.dislikes.isEmpty ? L("none") : "\(store.data.dislikes.count)") { path.append(.dislikes) }
                         RowDivider()
+                        SettingsRow(icon: "brain.head.profile", tint: Color(hex: 0x00695C), title: L("What I remember")) { path.append(.memory) }
+                        RowDivider()
                         SettingsRow(icon: "graduationcap.fill", tint: Color(hex: 0x00897B), title: L("Replay tutorial"), chevron: false) { store.replayTutorial() }
                     }
 
@@ -134,9 +136,8 @@ struct ProfileView: View {
                     }
 
                     SettingsGroup(title: L("Notifications")) {
-                        SettingsToggle(icon: "bell.badge.fill", tint: .badRed, title: L("Daily reminders"),
-                                       subtitle: L("At 9:00 Nutrik tells you what expires today and tomorrow"),
-                                       isOn: Binding(get: { store.data.notifications }, set: { store.setNotifications($0) }))
+                        SettingsRow(icon: "bell.badge.fill", tint: .badRed, title: L("Smart notifications"),
+                                    value: store.data.notifications ? L("on") : L("off")) { path.append(.notify) }
                     }
 
                     SettingsGroup(title: L("Data"), footer: L("Everything is saved on this iPhone automatically. Reinstalling the app on top keeps your data.")) {
@@ -173,6 +174,8 @@ struct ProfileView: View {
                 case .edit: EditProfileView()
                 case .medals: MedalsView()
                 case .dislikes: DislikesView()
+                case .notify: NotifySettingsView()
+                case .memory: MemoryView()
                 }
             }
             .sheet(isPresented: $showEco) { EcoImpactView() }
@@ -280,7 +283,7 @@ struct ProfileView: View {
     }
 }
 
-enum ProfileRoute: String, Hashable { case edit, medals, dislikes }
+enum ProfileRoute: String, Hashable { case edit, medals, dislikes, notify, memory }
 
 // MARK: - Кусочки профиля
 
@@ -703,8 +706,12 @@ struct ShoppingView: View {
                   !have.contains(n), !listed.contains(n) else { continue }
             counts[n, default: 0] += 1
         }
-        return counts.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }
-            .prefix(8).compactMap { store.db.byName[$0.key] }
+        // сначала то, что обычно покупают (личная память), затем из дневника
+        var names = store.habits.shoppingSuggestions(atHome: have, inList: store.data.shopping)
+        for (n, _) in counts.sorted(by: { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }) where !names.contains(n) {
+            names.append(n)
+        }
+        return names.prefix(8).compactMap { store.db.byName[$0] }
     }
 
     /// Текст списка для «Поделиться» (мессенджер, Заметки) — на языке приложения.
@@ -752,7 +759,7 @@ struct ShoppingView: View {
                         }
                         .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                     } header: {
-                        Text(L("You often eat — not in your fridge"))
+                        Text(L("You usually buy — not at home"))
                     }
                 }
                 let shopHints = Dictionary(store.data.shopping.map { ($0, store.shopHint($0)) }, uniquingKeysWith: { a, _ in a })

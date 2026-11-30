@@ -122,7 +122,7 @@ struct EcoImpactView: View {
 
     private func tip(for reason: String) -> String {
         if reason == WasteReason.tooMuch.title { return L("💡 Most waste comes from buying too much. Check your fridge before shopping and use the shopping list.") }
-        if reason == WasteReason.forgot.title { return L("💡 Food gets forgotten. Turn on Nutrik's 9:00 reminders in Profile.") }
+        if reason == WasteReason.forgot.title { return L("💡 Food gets forgotten. Turn on smart notifications in Profile.") }
         if reason == WasteReason.expired.title { return L("💡 Things expire before you eat them. Freeze bread, meat and fruit early ❄️") }
         if reason == WasteReason.disliked.title { return L("💡 Nutrik now hides recipes with food you didn't like.") }
         return L("💡 Store greens in a box with a paper towel and keep the fridge at 2–4 °C.")

@@ -23,6 +23,8 @@ final class AppStore: ObservableObject {
     @Published var reaction: NutrikReaction?
     /// «Отменить» после съел/выбросил/заморозил/поделился/убрал/приготовил (6 секунд).
     @Published var undo: UndoInfo?
+    /// Рецепт, который попросили готовить из уведомления
+    @Published var cookRequest: Recipe?
     private var undoSnapshot: AppData?
 
     private let fileURL: URL
@@ -59,7 +61,36 @@ final class AppStore: ObservableObject {
         }
         // v10: дата начала для профиля — один раз берём самую раннюю запись
         if data.profile.registered && data.profile.joined == nil { data.profile.joined = joinedDate }
-        if data.notifications { Reminders.reschedule(data) }
+        if data.notifications { refreshReminders() }
+    }
+
+    /// Перепланировать уведомления и запомнить, какие блюда в них предложены.
+    func refreshReminders() {
+        guard !UIShot.enabled, data.notifications else { return }
+        let plan = Reminders.reschedule(data)
+        let today = SmartNotify.dayKey(Date())
+        let yesterday = SmartNotify.dayKey(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
+        var dishes = data.plannedDishes.filter { $0.key >= yesterday }
+        for (day, list) in Dictionary(grouping: plan.filter { $0.recipe != nil }, by: \.day) {
+            let names = list.compactMap(\.recipe)
+            // сегодняшние уже показанные блюда не теряем
+            dishes[day] = day == today ? Array(Set((dishes[day] ?? []) + names)).sorted() : names.sorted()
+        }
+        // без этой проверки сохранение зациклилось бы: изменение data снова планирует уведомления
+        if dishes != data.plannedDishes { data.plannedDishes = dishes }
+    }
+
+    func skipNotificationsToday() {
+        data.notifySkipDay = SmartNotify.dayKey(Date())
+        saveNow()
+        refreshReminders()
+    }
+
+    /// Сохранённые данные без запуска интерфейса (фоновое обновление уведомлений).
+    static func loadSaved() -> AppData? {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        guard let raw = try? Data(contentsOf: dir.appendingPathComponent("nutrimate.json")) else { return nil }
+        return try? JSONDecoder().decode(AppData.self, from: raw)
     }
 
     private static func load(from url: URL) -> AppData {
@@ -77,8 +108,7 @@ final class AppStore: ObservableObject {
     private func scheduleSave() {
         reminderWork?.cancel()
         let rw = DispatchWorkItem { [weak self] in
-            guard let self else { return }
-            Reminders.reschedule(self.data)
+            self?.refreshReminders()
         }
         reminderWork = rw
         DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: rw)
@@ -181,11 +211,13 @@ final class AppStore: ObservableObject {
         let have = pantryNames
         let urgent = Set(toRescue.map(\.name))
         let dislikes = data.dislikes
+        let cooked = habits.cookedBonus()
         func score(_ r: Recipe) -> Int {
             let miss = r.missing(have).count
             return (miss == 0 ? 1000 : 0)
                 + r.ingredients.filter { urgent.contains($0.name) }.count * 50
                 + r.ingredients.filter { have.contains($0.name) }.count * 10 - miss
+                + (cooked[r.name] ?? 0)
         }
         return db.recipes
             .filter { r in !r.ingredients.contains { i in dislikes.contains { i.name.lowercased().contains($0) } } }
@@ -255,12 +287,15 @@ final class AppStore: ObservableObject {
         let place = storage ?? FoodDB.defaultStorage(f)
         let exp = Calendar.current.date(byAdding: .day, value: days ?? f.shelf, to: now) ?? now
         let n = max(1, count)
+        memorize("add", f.name, qty: n, storage: place)
         // та же партия (тот же продукт, место и срок ±1 день) → просто +n; иначе новая партия в той же строке
         if let i = data.pantry.firstIndex(where: { $0.name == f.name && !$0.leftover && $0.opened == nil && $0.storage == place && abs(daysBetween($0.expiry, exp)) <= 1 }) {
             data.pantry[i].qty += n
         } else {
+            // новая партия берёт тот же размер упаковки, что человек выбирал раньше
+            let pack = data.pantry.last(where: { $0.name == f.name && !$0.leftover })?.pack
             data.pantry.append(PantryItem(name: f.name, emoji: f.emoji, category: f.category, kcal: f.kcal,
-                                          added: now, expiry: exp, storage: place, qty: n))
+                                          added: now, expiry: exp, storage: place, qty: n, pack: pack))
         }
         if !quiet {
             haptic()
@@ -383,6 +418,7 @@ final class AppStore: ObservableObject {
     func eat(_ id: UUID, grams: Int, finished: Bool) {
         guard let p = oldest(id) else { return }
         remember("fork.knife", L("Eaten: {0}", "\(p.emoji) \(N(p.name))"))
+        memorize("eat", p.name)
         if finished {
             use(p)
             takeOne(p.id)
@@ -407,6 +443,7 @@ final class AppStore: ObservableObject {
         guard let p = oldest(id) else { return }
         remember("trash", L("Thrown away: {0}", "\(p.emoji) \(N(p.name))"))
         takeOne(p.id)
+        memorize("waste", p.name)
         data.stats.wasted += 1
         data.stats.wastedMoney += price(p.category)
         data.stats.streakStart = Date()
@@ -498,6 +535,14 @@ final class AppStore: ObservableObject {
         data.pantry[i].expiry = d
     }
 
+    /// Размер упаковки для всей строки холодильника.
+    func setPack(_ id: UUID, _ size: Int) {
+        guard let p = item(id) else { return }
+        var pantry = data.pantry
+        for i in pantry.indices where pantry[i].groupKey == p.groupKey { pantry[i].pack = size }
+        data.pantry = pantry
+    }
+
     /// Переложить всю строку в другое место (там сложится с таким же продуктом).
     func move(_ id: UUID, to s: StorageKind) {
         guard let p = item(id), p.storage != s else { return }
@@ -524,6 +569,7 @@ final class AppStore: ObservableObject {
         }
         data.log.append(LogEntry(emoji: r.emoji, name: "\(N(r.name)) ×\(portions)", kcal: r.kcal * portions))
         data.stats.cooked += 1
+        memorize("cook", r.name)
         act("cook")
         haptic(.medium)
         if leftovers > 0 {
@@ -667,6 +713,7 @@ final class AppStore: ObservableObject {
     }
 
     func setNotifications(_ on: Bool) {
+        data.notifyAsked = true
         if !on {
             data.notifications = false
             Reminders.clear()
@@ -676,8 +723,8 @@ final class AppStore: ObservableObject {
             guard let self else { return }
             self.data.notifications = granted
             if granted {
-                Reminders.reschedule(self.data)
-                self.say(L("🔔 Nutrik will remind you at 9:00"))
+                self.refreshReminders()
+                self.say(L("🔔 Nutrik will suggest what to cook at the right time"))
             } else {
                 self.say(L("Notifications are off in iPhone Settings"))
             }

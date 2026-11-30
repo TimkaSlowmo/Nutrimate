@@ -7,7 +7,7 @@ enum AppTab: Int, CaseIterable, Identifiable {
         switch self {
         case .home: return L("Home")
         case .fridge: return L("Fridge")
-        case .search: return L("Search")
+        case .search: return L("Add")
         case .recipes: return L("Recipes")
         case .profile: return L("Profile")
         }
@@ -16,7 +16,7 @@ enum AppTab: Int, CaseIterable, Identifiable {
         switch self {
         case .home: return "house.fill"
         case .fridge: return "refrigerator.fill"
-        case .search: return "magnifyingglass"
+        case .search: return "plus"
         case .recipes: return "fork.knife"
         case .profile: return "person.crop.circle.fill"
         }
@@ -66,7 +66,8 @@ struct RootView: View {
             case "receipt": QuickAddView(demoReceipt: true)
             case "scan": QuickAddView(demoPhoto: UIShot.value("-photo") ?? "bananas")
             case "weekcard": WeekShareSheet()
-            case "item": ItemSheet(key: "\(UIShot.value("-item") ?? "Milk")|fridge")
+            case "item": ItemSheet(key: "\(UIShot.value("-item") ?? "Milk")|\(UIShot.value("-place") ?? "fridge")")
+            case "addfood": AddFoodSheet(food: FoodDB.shared.byName["Eggs"]!)
             case "cook":
                 let db = FoodDB.shared
                 if let r = db.recipes.first(where: { $0.name == "Savory Bread Strata" }) ?? db.recipes.first {
@@ -81,6 +82,7 @@ struct RootView: View {
             default: DiaryView()
             }
         }
+        .sheet(item: $store.cookRequest) { r in CookModeView(recipe: r) }
         .sheet(item: $store.newMedal) { m in
             MedalUnlockedView(medal: m)
                 .presentationDetents([.medium])
@@ -200,55 +202,83 @@ struct MedalUnlockedView: View {
     }
 }
 
-/// Стеклянная нижняя панель с «желейной» капсулой выбранной вкладки.
+/// Стеклянная нижняя панель: 4 вкладки и крупная «＋ Добавить» в центре. Контент прокручивается под стеклом.
 struct GlassTabBar: View {
     @Binding var selection: AppTab
     @Namespace private var ns
 
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(AppTab.allCases) { t in
-                Button { tap(t) } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: t.icon)
-                            .font(.system(size: 19, weight: .semibold))
-                        Text(t.title).font(.system(size: 10, weight: .semibold, design: .rounded))
-                            .lineLimit(1).minimumScaleFactor(0.6).allowsTightening(true)
-                            .padding(.horizontal, 5) // длинное «Холодильник» не упирается в края капсулы
-                    }
-                    .foregroundStyle(selection == t ? Color.cream : Color.burgundy.opacity(0.75))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
-                    .background {
-                        if selection == t {
-                            Capsule()
-                                .fill(LinearGradient(colors: [.brandLight, .brand], startPoint: .top, endPoint: .bottom))
-                                .overlay(Capsule().strokeBorder(Color.white.opacity(0.28), lineWidth: 1))
-                                .overlay(alignment: .top) {
-                                    Capsule().fill(Color.white.opacity(0.22)).frame(height: 8).padding(.horizontal, 10).padding(.top, 3)
-                                }
-                                .shadow(color: Color.brand.opacity(0.35), radius: 8, y: 4)
-                                .matchedGeometryEffect(id: "pill", in: ns)
-                        }
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(t.title)
-            }
+            item(.home)
+            item(.fridge)
+            addButton
+            item(.recipes)
+            item(.profile)
         }
         .padding(6)
-        .background(.ultraThinMaterial, in: Capsule())
-        .background(Capsule().fill(Color.appBackground.opacity(0.35)))
+        .background {
+            Capsule().fill(.ultraThinMaterial)
+                .overlay(Capsule().fill(LinearGradient(colors: [Color.paper.opacity(0.28), Color.appBackground.opacity(0.08)], startPoint: .top, endPoint: .bottom)))
+        }
         .overlay(
-            Capsule().strokeBorder(LinearGradient(colors: [Color.paper.opacity(0.95), Color.paper.opacity(0.15)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+            Capsule().strokeBorder(LinearGradient(colors: [Color.paper, Color.paper.opacity(0.2), Color.paper.opacity(0.6)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
         )
+        .compositingGroup()
         .shadow(color: .black.opacity(0.14), radius: 18, y: 8)
+    }
+
+    private func item(_ t: AppTab) -> some View {
+        Button { tap(t) } label: {
+            VStack(spacing: 3) {
+                Image(systemName: t.icon)
+                    .font(.system(size: 20, weight: .semibold))
+                    .frame(height: 24)
+                Text(t.title).font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.6).allowsTightening(true)
+                    .padding(.horizontal, 4) // длинное «Холодильник» не упирается в края капсулы
+            }
+            .foregroundStyle(selection == t ? Color.burgundy : Color.burgundy.opacity(0.6))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background {
+                if selection == t {
+                    // «капля» — прозрачная, плавно перетекает между вкладками
+                    Capsule()
+                        .fill(Color.burgundy.opacity(0.12))
+                        .overlay(Capsule().strokeBorder(Color.paper.opacity(0.9), lineWidth: 1))
+                        .matchedGeometryEffect(id: "pill", in: ns)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(t.title)
+        .accessibilityAddTraits(selection == t ? .isSelected : [])
+    }
+
+    private var addButton: some View {
+        Button { tap(.search) } label: {
+            VStack(spacing: 2) {
+                Image(systemName: "plus")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(Color.cream)
+                    .frame(width: 52, height: 40)
+                    .background(Capsule().fill(LinearGradient(colors: [.brandLight, .brand], startPoint: .top, endPoint: .bottom)))
+                    .overlay(Capsule().strokeBorder(Color.white.opacity(selection == .search ? 0.7 : 0.25), lineWidth: selection == .search ? 2 : 1))
+                Text(AppTab.search.title).font(.system(size: 11, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.burgundy)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(TileButtonStyle())
+        .accessibilityLabel(AppTab.search.title)
     }
 
     private func tap(_ t: AppTab) {
         guard t != selection else { return }
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-        withAnimation(.spring(response: 0.38, dampingFraction: 0.86)) { selection = t }
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) { selection = t }
     }
 }

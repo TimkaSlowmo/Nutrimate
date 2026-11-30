@@ -116,7 +116,7 @@ struct WeekReportView: View {
                             .background(LinearGradient(colors: [.brandLight, .brand], startPoint: .leading, endPoint: .trailing), in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    Text(L("Compared with the 7 days before. Tip: log meals by long-pressing a product in Search."))
+                    Text(L("Compared with the 7 days before. Tip: log meals by long-pressing a product under \"Add\"."))
                         .font(.caption).foregroundStyle(.secondary)
                         .padding(.horizontal, 4)
                 }

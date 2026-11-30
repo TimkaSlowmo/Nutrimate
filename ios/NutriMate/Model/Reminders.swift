@@ -1,10 +1,15 @@
 import Foundation
 import UserNotifications
+import BackgroundTasks
 
-/// Локальные уведомления «съешь сегодня» — без сервера, всё планируется на самом iPhone.
-/// Одно уведомление в день (в 9:00) на ближайшие 30 дней: что истекает сегодня и завтра.
+/// Локальные уведомления без сервера: расчёт — в SmartNotify, здесь только планирование в iOS,
+/// кнопки «Готовить / Позже / Не сегодня / В список» и фоновое обновление.
 enum Reminders {
-    private static let prefix = "nutrimate.day."
+    static let refreshTask = "kz.innotech.nutrimate.refresh"
+    private static let prefix = "nutrimate."
+    private static let dishCategory = "nutrimate.dish"
+    private static let shopCategory = "nutrimate.shop"
+    private static let plainCategory = "nutrimate.plain"
 
     static func requestPermission(_ done: @escaping (Bool) -> Void) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
@@ -20,59 +25,104 @@ enum Reminders {
         }
     }
 
-    static func reschedule(_ data: AppData) {
-        guard data.notifications else { return }
-        let items = data.pantry
+    /// Кнопки в уведомлениях (на языке приложения — поэтому регистрируются при каждом планировании).
+    static func registerCategories() {
+        let cook = UNNotificationAction(identifier: "cook", title: L("Cook"), options: [.foreground])
+        let toList = UNNotificationAction(identifier: "toList", title: L("To the list"), options: [])
+        let later = UNNotificationAction(identifier: "later", title: L("In an hour"), options: [])
+        let skip = UNNotificationAction(identifier: "skip", title: L("Not today"), options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([
+            UNNotificationCategory(identifier: dishCategory, actions: [cook, later, skip], intentIdentifiers: []),
+            UNNotificationCategory(identifier: shopCategory, actions: [toList, later, skip], intentIdentifiers: []),
+            UNNotificationCategory(identifier: plainCategory, actions: [later, skip], intentIdentifiers: []),
+        ])
+    }
+
+    /// Планирует заново. Возвращает (на главном потоке не гарантирован) — блюда по дням считаются синхронно.
+    @discardableResult
+    static func reschedule(_ data: AppData) -> [PlannedNotification] {
+        guard data.notifications else { return [] }
+        registerCategories()
+        let plan = SmartNotify.plan(data)
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { reqs in
-            let old = reqs.map(\.identifier).filter { $0.hasPrefix(prefix) }
+            // отложенные «через час» не трогаем
+            let old = reqs.map(\.identifier).filter { $0.hasPrefix(prefix) && !$0.hasPrefix(prefix + "later.") }
             center.removePendingNotificationRequests(withIdentifiers: old)
-
             let cal = Calendar.current
-            let today = cal.startOfDay(for: Date())
-            let now = Date()
-            for offset in 0..<30 {
-                guard let day = cal.date(byAdding: .day, value: offset, to: today),
-                      let fire = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day),
-                      fire > now else { continue }
-                let todayItems = items.filter { cal.isDate($0.expiry, inSameDayAs: day) && $0.storage != .freezer }
-                let tomorrow = cal.date(byAdding: .day, value: 1, to: day) ?? day
-                let tomorrowItems = items.filter { cal.isDate($0.expiry, inSameDayAs: tomorrow) && $0.storage != .freezer }
-                guard !todayItems.isEmpty || !tomorrowItems.isEmpty else { continue }
-
+            for n in plan {
                 let content = UNMutableNotificationContent()
-                if !todayItems.isEmpty {
-                    content.title = L("Eat today: {0}", list(todayItems))
-                    let idea = recipe(for: todayItems).map { L("Try {0} {1}", $0.emoji, N($0.name)) } ?? L("Nutrik found a recipe for it")
-                    content.body = tomorrowItems.isEmpty
-                        ? L("{0} — open NutriMate and rescue your food 🦸", idea)
-                        : L("Tomorrow: {0}. {1} 🍲", list(tomorrowItems), idea)
-                } else {
-                    content.title = L("Expires tomorrow: {0}", list(tomorrowItems))
-                    content.body = L("Plan it for dinner or freeze it tonight ❄️ — Nutrik")
-                }
+                content.title = n.title
+                content.body = n.body
                 content.sound = .default
-                let comps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+                content.categoryIdentifier = n.recipe != nil ? dishCategory : n.shopping.isEmpty ? plainCategory : shopCategory
+                var info: [String: Any] = ["shopping": n.shopping]
+                if let r = n.recipe { info["recipe"] = r }
+                content.userInfo = info
+                let comps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: n.fire)
                 let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-                center.add(UNNotificationRequest(identifier: prefix + "\(offset)", content: content, trigger: trigger))
+                center.add(UNNotificationRequest(identifier: n.id, content: content, trigger: trigger))
             }
+        }
+        return plan
+    }
+
+    static func later(_ content: UNNotificationContent) {
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3600, repeats: false)
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: prefix + "later." + UUID().uuidString, content: content, trigger: trigger))
+    }
+
+    /// Просим iOS разбудить приложение примерно через 8 часов, чтобы уведомления не устаревали.
+    static func scheduleBackgroundRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: refreshTask)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 8 * 3600)
+        try? BGTaskScheduler.shared.submit(request)
+    }
+}
+
+/// Нажатия на уведомления и их кнопки.
+final class NotifyDelegate: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotifyDelegate()
+    /// Что сделать, когда приложение готово (холодный запуск по кнопке «Готовить»)
+    private var pending: [(String, UNNotificationContent)] = []
+    private weak var store: AppStore?
+
+    func attach(_ store: AppStore) {
+        self.store = store
+        let queued = pending
+        pending = []
+        queued.forEach { handle($0.0, $0.1) }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let action = response.actionIdentifier
+        let content = response.notification.request.content
+        DispatchQueue.main.async {
+            self.handle(action, content)
+            completionHandler()
         }
     }
 
-    /// Рецепт, который использует больше всего продуктов из списка.
-    private static func recipe(for items: [PantryItem]) -> Recipe? {
-        let names = Set(items.map(\.name))
-        let best = FoodDB.shared.recipes
-            .map { r in (r, r.ingredients.filter { names.contains($0.name) }.count) }
-            .filter { $0.1 > 0 }
-            .max { $0.1 < $1.1 }
-        return best?.0
-    }
-
-    private static func list(_ items: [PantryItem]) -> String {
-        var names: [String] = []
-        for i in items where !names.contains("\(i.emoji) \(N(i.name))") { names.append("\(i.emoji) \(N(i.name))") }
-        if names.count <= 2 { return names.joined(separator: ", ") }
-        return names.prefix(2).joined(separator: ", ") + " +\(names.count - 2)"
+    private func handle(_ action: String, _ content: UNNotificationContent) {
+        if action == "later" { Reminders.later(content); return }
+        guard let store else { pending.append((action, content)); return }
+        switch action {
+        case "skip":
+            store.skipNotificationsToday()
+        case "toList":
+            store.addShopping(content.userInfo["shopping"] as? [String] ?? [])
+            store.saveNow()
+        case "cook", UNNotificationDefaultActionIdentifier:
+            if let name = content.userInfo["recipe"] as? String, let r = FoodDB.shared.recipeByName[name] {
+                store.cookRequest = r
+            }
+        default: break
+        }
     }
 }

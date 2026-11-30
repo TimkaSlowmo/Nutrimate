@@ -14,7 +14,18 @@ struct SearchView: View {
 
     private let suggestions = ["Kurt", "Baursaks", "Kazy", "Shubat", "Kumys", "Irimshik", "Milk", "Eggs", "Banana", "Chicken Breast", "Tomato", "Bread"]
 
-    private var results: [Food] { store.db.search(query, category: category) }
+    /// Сначала то, что человек часто добавляет (внутри равных — порядок поиска).
+    private var results: [Food] {
+        let found = store.db.search(query, category: category)
+        let score = store.habits.scores()
+        guard !score.isEmpty, !found.isEmpty else { return found }
+        // точное совпадение названия остаётся первым
+        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
+        let exact = found.filter { $0.name.lowercased() == q || N($0.name).lowercased() == q }
+        let rest = found.filter { !exact.contains($0) }
+        let usual = rest.filter { score[$0.name] != nil }.sorted { score[$0.name]! > score[$1.name]! }
+        return exact + usual + rest.filter { score[$0.name] == nil }
+    }
 
     init(initialQuery: String = "", inSheet: Bool = false) {
         _query = State(initialValue: initialQuery)
@@ -38,7 +49,7 @@ struct SearchView: View {
             }
             .scrollDismissesKeyboard(.immediately)
             .background(LiveBackground())
-            .navigationTitle(L("Search"))
+            .navigationTitle(inSheet ? L("Search") : L("Add products"))
             .toolbar {
                 if inSheet { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
             }
@@ -85,9 +96,10 @@ struct SearchView: View {
     private var home: some View {
         VStack(alignment: .leading, spacing: 14) {
             quickAddCard
-            SectionTitle(text: L("Popular in Almaty 🇰🇿"))
-            FlowChips(items: suggestions.compactMap { store.db.byName[$0] }) { f in
-                store.add(f)
+            let usual = store.habits.frequent(10).compactMap { store.db.byName[$0] }
+            SectionTitle(text: usual.count >= 4 ? L("You often add") : L("Popular in Almaty 🇰🇿"))
+            FlowChips(items: usual.count >= 4 ? usual : suggestions.compactMap { store.db.byName[$0] }) { f in
+                store.add(f, storage: store.habits.usualStorage(f.name))
             }
             SectionTitle(text: L("Categories"))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 10)], spacing: 10) {
@@ -171,7 +183,8 @@ struct FoodRow: View {
                 HStack(spacing: 0) {
                     Button { onRemove() } label: { Image(systemName: "minus").font(.headline).frame(width: 38, height: 38) }
                         .accessibilityLabel(L("One less"))
-                    Text("\(count)").font(.headline.weight(.bold)).monospacedDigit().frame(minWidth: 26)
+                    Text(PackInfo.of(food).countText(count)).font(.subheadline.weight(.bold)).monospacedDigit().frame(minWidth: 26)
+                        .lineLimit(1).fixedSize()
                         .contentTransition(.numericText())
                     Button { onAdd() } label: { Image(systemName: "plus").font(.headline).frame(width: 38, height: 38) }
                         .accessibilityLabel(L("One more"))
@@ -307,7 +320,20 @@ struct AddFoodSheet: View {
                     }
                     .pickerStyle(.segmented)
                     Stepper(L("Keeps for {0}", Lp(days, "day|days")), value: $days, in: 1...730)
-                    Stepper(L("Quantity: {0}", count), value: $count, in: 1...12)
+                }
+                Section(L("How much")) {
+                    Stepper(value: $count, in: 1...99) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(PackInfo.of(food).countText(count)).font(.title2.weight(.bold)).foregroundStyle(Color.burgundy)
+                            Text(totalText).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    HStack(spacing: 8) {
+                        ForEach([1, 2, 5, 10], id: \.self) { n in
+                            Button { count = n } label: { Chip(text: "\(n)", selected: count == n).frame(maxWidth: .infinity) }
+                                .buttonStyle(.plain)
+                        }
+                    }
                 }
                 Section {
                     Button(storage == .fridge ? L("Add to fridge") : storage == .freezer ? L("Add to freezer") : L("Add to pantry")) {
@@ -329,14 +355,21 @@ struct AddFoodSheet: View {
             .onAppear {
                 guard !ready else { return }
                 ready = true
-                storage = FoodDB.defaultStorage(food)
-                days = food.shelf
+                storage = store.habits.usualStorage(food.name) ?? FoodDB.defaultStorage(food)
+                days = storage == .freezer && FoodDB.canFreeze(food) ? max(food.shelf, 90) : food.shelf
+                count = store.habits.usualQty(food.name) ?? 1
             }
             .onChange(of: storage) { _, s in
                 if s == .freezer && FoodDB.canFreeze(food) { days = max(days, 90) }
                 else if s != .freezer && days == 90 { days = food.shelf }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
+    }
+
+    /// «1 уп. = 1 кг · всего 2 кг»
+    private var totalText: String {
+        let i = PackInfo.of(food)
+        return L("1 = {0} · total {1}", i.sizeText(), i.sizeText(i.size * count))
     }
 }

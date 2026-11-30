@@ -275,7 +275,7 @@ struct QuickAddView: View {
             HStack(spacing: 0) {
                 Button { qty[f.name] = max(1, n - 1) } label: { Image(systemName: "minus").frame(width: 28, height: 32) }
                     .disabled(n <= 1)
-                Text("×\(n)").font(.subheadline.weight(.bold)).monospacedDigit().frame(minWidth: 30)
+                Text(PackInfo.of(f).countText(n)).font(.caption.weight(.bold)).monospacedDigit().frame(minWidth: 36).lineLimit(1).fixedSize()
                 Button { qty[f.name] = min(99, n + 1) } label: { Image(systemName: "plus").frame(width: 28, height: 32) }
             }
             .foregroundStyle(Color.burgundy)

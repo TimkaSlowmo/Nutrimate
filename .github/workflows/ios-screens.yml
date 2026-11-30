@@ -102,6 +102,13 @@ jobs:
           shot 29-quests 6 -sheet quests
           # сканер по фото (v33): весь путь распознавания на телефоне по фото из Resources/uishot (без сети)
           shot 30-scan 15 -sheet scan
+          # v35: умные уведомления, личная память, добавление с единицами
+          shot 32-notify 6 -tab profile -push notify
+          shot 33-memory 6 -tab profile -push memory
+          shot 34-notify-ask 6 -tab home -notifyAsk
+          shot 35-item-packs 5 -sheet item -item Rice -place pantry
+          shot 36-add-food 6 -sheet addfood
+          shot 37-nutrik 6 -tab home -empty
           shot 31-scan-apples 15 -sheet scan -photo apples
           # три языка: ключевые экраны по-русски и по-казахски (ищем обрезанный текст)
           for LG in ru kk; do
@@ -131,6 +138,11 @@ jobs:
             shot $LG-21-cook 6 -sheet cook -cookTimer -lang $LG
             shot $LG-29-quests 6 -sheet quests -lang $LG
             shot $LG-30-scan 15 -sheet scan -lang $LG
+            shot $LG-32-notify 6 -tab profile -push notify -lang $LG
+            shot $LG-33-memory 6 -tab profile -push memory -lang $LG
+            shot $LG-34-notify-ask 6 -tab fridge -notifyAsk -lang $LG
+            shot $LG-35-item-packs 5 -sheet item -item Rice -place pantry -lang $LG
+            shot $LG-36-add-food 6 -sheet addfood -lang $LG
           done
           # тёмная тема (Profile → Appearance): ищем нечитаемый текст и светлые пятна
           shot dark-00-onboarding 7 -onboarding -dark

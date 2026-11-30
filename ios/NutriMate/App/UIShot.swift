@@ -40,6 +40,7 @@ enum UIShot {
         d.profile.activity = 1
         d.notifications = false
         d.profile.joined = Calendar.current.date(byAdding: .day, value: -34, to: Date())
+        d.notifyAsked = !args.contains("-notifyAsk")
         if onboarding { return d }
         let db = FoodDB.shared
         let now = Date()
@@ -97,6 +98,12 @@ enum UIShot {
         d.weights = [WeightEntry(date: day(-28), kg: 51.2), WeightEntry(date: day(-21), kg: 51.5),
                      WeightEntry(date: day(-14), kg: 51.6), WeightEntry(date: day(-7), kg: 51.9),
                      WeightEntry(date: now, kg: 52)]
+        if args.contains("-empty") { d.pantry = []; return d }
+        // личная память: что демо-пользователь обычно покупает
+        for (n, q) in [("Eggs", 10), ("Milk", 2), ("Banana", 4), ("Greek Yogurt", 2), ("Oats", 1), ("Chicken Breast", 1), ("Tomato", 4)] {
+            for back in [3, 10, 17] { d.memory.append(MemoryEvent(kind: "add", name: n, qty: q, storage: .fridge, date: day(-back))) }
+        }
+        d.memory.append(MemoryEvent(kind: "cook", name: "Classic Omelette", date: day(-2)))
         d.shopping = ["Milk", "Yogurt", "Lettuce", "Oats", "Peanut Butter", "Bananas from the market"]
         d.stats.consumed = 24; d.stats.rescued = 9; d.stats.wasted = 2; d.stats.cooked = 4
         d.stats.frozen = 3; d.stats.shared = 1; d.stats.bought = 2

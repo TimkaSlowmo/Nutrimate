@@ -401,6 +401,8 @@ struct PantryItem: Codable, Identifiable, Hashable {
     var leftover: Bool = false
     /// Когда открыли упаковку (v28): срок сокращён до «после вскрытия». В старых сохранениях нет → nil.
     var opened: Date? = nil
+    /// Выбранный размер упаковки, г или мл (v35). nil — обычный для этого продукта.
+    var pack: Int? = nil
 
     var food: Food { FoodDB.shared.byName[name] ?? Food(emoji: emoji, name: name, kcal: kcal, category: category, shelf: 7) }
     var daysLeft: Int { daysBetween(Date(), expiry) }
@@ -428,6 +430,7 @@ extension PantryItem {
         qty = max(1, (try? c.decodeIfPresent(Int.self, forKey: .qty)) ?? 1)
         leftover = (try? c.decodeIfPresent(Bool.self, forKey: .leftover)) ?? false
         opened = try? c.decodeIfPresent(Date.self, forKey: .opened)
+        pack = try? c.decodeIfPresent(Int.self, forKey: .pack)
     }
 
     var isLeftover: Bool { leftover }
@@ -455,7 +458,7 @@ struct PantryGroup: Identifiable, Hashable {
     var daysLeft: Int { first.daysLeft }
     var fresh: Double { first.fresh }
     var status: String { first.status }
-    var title: String { qty > 1 ? "\(N(name)) ×\(qty)" : N(name) }
+    var title: String { qty > 1 ? "\(N(name)) · \(amountText)" : N(name) }
     var isLeftover: Bool { first.isLeftover }
     var opened: Date? { first.opened }
     /// «Съел» по умолчанию: 100 г продукта или одна порция остатков
@@ -688,6 +691,16 @@ struct AppData: Codable {
     var questsDone: [String] = []
     /// Сканер еды по фото (v33): один раз показали, что фото может уйти Умному Нутрику (и не хранится)
     var scanInfoSeen = false
+    /// Какие уведомления присылать и когда (v35)
+    var notify = NotifySettings()
+    /// Про уведомления уже спросили (после первого продукта) — больше не предлагаем
+    var notifyAsked = false
+    /// Блюда в уведомлениях по дням «2026-11-30» — чтобы не повторяться два дня подряд
+    var plannedDishes: [String: [String]] = [:]
+    /// «Не сегодня» из уведомления: день, в который молчим
+    var notifySkipDay = ""
+    /// Личная память (v35): что человек добавляет, ест, готовит и выбрасывает. Только на телефоне.
+    var memory: [MemoryEvent] = []
 
     init() {}
     init(from decoder: Decoder) throws {
@@ -715,6 +728,13 @@ struct AppData: Codable {
         acts = (try? c.decodeIfPresent([ActEvent].self, forKey: .acts)) ?? []
         questsDone = (try? c.decodeIfPresent([String].self, forKey: .questsDone)) ?? []
         scanInfoSeen = (try? c.decodeIfPresent(Bool.self, forKey: .scanInfoSeen)) ?? false
+        notify = (try? c.decodeIfPresent(NotifySettings.self, forKey: .notify)) ?? NotifySettings()
+        notifyAsked = (try? c.decodeIfPresent(Bool.self, forKey: .notifyAsked)) ?? false
+        plannedDishes = (try? c.decodeIfPresent([String: [String]].self, forKey: .plannedDishes)) ?? [:]
+        notifySkipDay = (try? c.decodeIfPresent(String.self, forKey: .notifySkipDay)) ?? ""
+        // старые сохранения: память начинаем с того, что уже лежит дома
+        memory = (try? c.decodeIfPresent([MemoryEvent].self, forKey: .memory))
+            ?? pantry.filter { !$0.leftover }.map { MemoryEvent(kind: "add", name: $0.name, qty: $0.qty, storage: $0.storage, date: $0.added) }
     }
 }
 

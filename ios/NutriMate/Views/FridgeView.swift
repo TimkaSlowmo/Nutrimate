@@ -35,9 +35,9 @@ struct FridgeView: View {
                             NutrikView(mood: .sad, size: 110)
                             Text(store.data.pantry.isEmpty ? L("Your fridge is empty") : L("Nothing here"))
                                 .font(.headline).foregroundStyle(Color.burgundy)
-                            Text(L("Find products in Search and tap ＋ to add them."))
+                            Text(L("Tap ＋ Add below to put in what you have."))
                                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                            Button(L("Open Search")) { withAnimation { tab = .search } }.buttonStyle(PrimaryButtonStyle())
+                            Button(L("Add products")) { withAnimation { tab = .search } }.buttonStyle(PrimaryButtonStyle())
                             if store.data.pantry.isEmpty {
                                 Button(L("Add demo products")) { store.loadDemo() }.buttonStyle(SoftButtonStyle())
                             }
@@ -47,6 +47,11 @@ struct FridgeView: View {
                         .listRowBackground(Color.clear)
                     }
                 } else {
+                    if NotifyAskCard.shouldShow(store.data) {
+                        Section {
+                            NotifyAskCard().listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                        }
+                    }
                     Section {
                         ForEach(items) { p in
                             Button { openItem = p } label: { PantryRow(item: p) }
@@ -145,13 +150,28 @@ struct ItemSheet: View {
                         HStack(spacing: 14) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(L("Quantity")).font(.headline).foregroundStyle(Color.burgundy)
-                                Text(g.batches.count > 1 ? L("{0} · oldest goes first", Lp(g.batches.count, "batch|batches")) : (g.isLeftover ? L("portions") : L("pieces / packs")))
+                                Text(g.batches.count > 1 ? L("{0} · oldest goes first", Lp(g.batches.count, "batch|batches")) : amountHint(g))
                                     .font(.caption).foregroundStyle(.secondary)
+                                if !g.packInfo.choices.isEmpty {
+                                    Menu {
+                                        ForEach(g.packInfo.choices, id: \.self) { v in
+                                            Button(g.packInfo.sizeText(v)) { store.setPack(id, v) }
+                                        }
+                                    } label: {
+                                        Label(g.packInfo.sizeText(), systemImage: "scalemass")
+                                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.burgundy)
+                                            .padding(.horizontal, 10).padding(.vertical, 6)
+                                            .background(Capsule().fill(Color.burgundy.opacity(0.09)))
+                                    }
+                                    .accessibilityLabel(L("Pack size"))
+                                    .padding(.top, 4)
+                                }
                             }
                             Spacer()
                             qtyButton("minus") { store.decrement(key) }
-                            Text("×\(g.qty)")
+                            Text(g.packInfo.countText(g.qty))
                                 .font(.title2.weight(.bold).monospacedDigit())
+                                .lineLimit(1).minimumScaleFactor(0.6)
                                 .foregroundStyle(Color.burgundy)
                                 .frame(minWidth: 52)
                                 .contentTransition(.numericText())
@@ -166,7 +186,7 @@ struct ItemSheet: View {
                             if g.batches.count > 1 {
                                 ForEach(g.batches) { b in
                                     HStack {
-                                        Text("📦 ×\(b.qty)").font(.subheadline.weight(.semibold))
+                                        Text("📦 \(b.packInfo.countText(b.qty))").font(.subheadline.weight(.semibold))
                                         Spacer()
                                         Text(b.status).font(.subheadline).foregroundStyle(Color.freshness(b.daysLeft))
                                     }
@@ -245,6 +265,13 @@ struct ItemSheet: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    /// «1 уп. = 1 кг», «1 шт. ≈ 60 г»
+    private func amountHint(_ g: PantryGroup) -> String {
+        let i = g.packInfo
+        let one = i.unit == .piece || i.unit == .portion || i.unit == .bunch ? "≈ " + i.sizeText() : "= " + i.sizeText()
+        return "\(i.countText(1)) \(one)"
     }
 
     /// «Открыл(а)» (v28): после вскрытия срок короче — молоко ~5 дней, консервы 3, сок неделя.
