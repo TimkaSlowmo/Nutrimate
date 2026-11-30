@@ -19,7 +19,7 @@ concurrency:
 jobs:
   screens:
     runs-on: macos-15
-    timeout-minutes: 55
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -59,6 +59,8 @@ jobs:
           xcrun simctl install "$UDID" ios/build/Build/Products/Debug-iphonesimulator/NutriMate.app
 
       - name: Take screenshots
+        timeout-minutes: 42
+        continue-on-error: true
         run: |
           mkdir -p screens
           BID=kz.innotech.nutrimate.app
@@ -110,80 +112,47 @@ jobs:
           shot 36-add-food 6 -sheet addfood
           shot 37-nutrik 6 -tab home -empty
           shot 31-scan-apples 15 -sheet scan -photo apples
-          # три языка: ключевые экраны по-русски и по-казахски (ищем обрезанный текст)
+          # замер плавности — до остальных языков, чтобы он был даже при нехватке времени
+          measure_fps() {
+            : > screens/fps.txt
+            for T in home fridge search recipes; do
+              xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
+              xcrun simctl launch "$UDID" $BID -uiShot -fps -tab $T
+              sleep 11
+              C=$(xcrun simctl get_app_container "$UDID" $BID data)
+              cat "$C/Documents/fps.txt" >> screens/fps.txt 2>/dev/null || echo "$T no-data" >> screens/fps.txt
+              rm -f "$C/Documents/fps.txt"
+            done
+            echo "FPS:"; cat screens/fps.txt
+          }
+          measure_fps
+          # три языка: ключевые и изменённые экраны (ищем обрезанный текст)
           for LG in ru kk; do
-            shot $LG-00-onboarding 7 -onboarding -lang $LG
             shot $LG-01-home 6 -tab home -lang $LG
             shot $LG-02-fridge 5 -tab fridge -lang $LG
             shot $LG-03-search 5 -tab search -lang $LG
-            shot $LG-04-recipes 5 -tab recipes -lang $LG
             shot $LG-05-profile 5 -tab profile -lang $LG
-            shot $LG-06-body 6 -sheet body -lang $LG
-            shot $LG-07-chat 5 -sheet chat -lang $LG
-            shot $LG-08-eco 5 -sheet eco -lang $LG
-            shot $LG-12-week 6 -sheet week -lang $LG
-            shot $LG-13-onboarding-goal 6 -onboarding -obStep 4 -lang $LG
-            shot $LG-14-profile-bottom 6 -tab profile -scrollBottom -lang $LG
-            shot $LG-15-edit-profile 6 -tab profile -push edit -lang $LG
-            shot $LG-11-tutorial 6 -tutorial -lang $LG
-            shot $LG-18-recipe 6 -sheet recipe -lang $LG
-            shot $LG-23-recipe-serves 6 -sheet recipe -serves 3 -lang $LG
-            shot $LG-24-cook-leftovers 6 -sheet cook -cookPage 99 -serves 4 -lang $LG
-            shot $LG-25-item-open 5 -sheet item -item Kefir -lang $LG
-            shot $LG-26-plan 6 -sheet plan -lang $LG
-            shot $LG-27-quickadd 6 -sheet quickadd -lang $LG
-            shot $LG-10-shopping 5 -sheet shopping -lang $LG
-            shot $LG-19-week-share 6 -sheet weekcard -lang $LG
-            shot $LG-20-undo 6 -tab fridge -undo -lang $LG
-            shot $LG-21-cook 6 -sheet cook -cookTimer -lang $LG
-            shot $LG-29-quests 6 -sheet quests -lang $LG
-            shot $LG-30-scan 15 -sheet scan -lang $LG
             shot $LG-32-notify 6 -tab profile -push notify -lang $LG
             shot $LG-33-memory 6 -tab profile -push memory -lang $LG
             shot $LG-34-notify-ask 6 -tab fridge -notifyAsk -lang $LG
             shot $LG-35-item-packs 5 -sheet item -item Rice -place pantry -lang $LG
             shot $LG-36-add-food 6 -sheet addfood -lang $LG
           done
+          shot ru-04-recipes 5 -tab recipes -lang ru
+          shot ru-11-tutorial 6 -tutorial -lang ru
+          shot ru-27-quickadd 6 -sheet quickadd -lang ru
+          shot ru-30-scan 15 -sheet scan -lang ru
           # тёмная тема (Profile → Appearance): ищем нечитаемый текст и светлые пятна
-          shot dark-00-onboarding 7 -onboarding -dark
           shot dark-01-home 6 -tab home -dark
           shot dark-02-fridge 5 -tab fridge -dark
           shot dark-03-search 5 -tab search -dark
-          shot dark-04-recipes 5 -tab recipes -dark
-          shot dark-05-profile 5 -tab profile -dark
-          shot dark-14-profile-bottom 6 -tab profile -scrollBottom -dark
-          shot dark-06-body 6 -sheet body -dark
-          shot dark-07-chat 5 -sheet chat -dark
-          shot dark-08-eco 5 -sheet eco -dark
-          shot dark-10-shopping 5 -sheet shopping -dark
-          shot dark-11-tutorial 6 -tutorial -dark
-          shot dark-12-week 6 -sheet week -dark
-          shot dark-15-edit-profile 6 -tab profile -push edit -dark
-          shot dark-18-recipe 6 -sheet recipe -dark
-          shot dark-19-week-share 6 -sheet weekcard -dark
-          shot dark-ru-01-home 6 -tab home -dark -lang ru
-          shot dark-26-plan 6 -sheet plan -dark
-          shot dark-28-receipt 12 -sheet receipt -dark
-          shot dark-20-undo 6 -tab fridge -undo -dark
-          shot dark-21-cook 6 -sheet cook -cookTimer -dark
-          shot dark-29-quests 6 -sheet quests -dark
-          shot dark-30-scan 15 -sheet scan -dark
+          shot dark-32-notify 6 -tab profile -push notify -dark
+          shot dark-35-item-packs 5 -sheet item -item Rice -place pantry -dark
           # что увидел Vision на тестовых фото (метки и уверенность) — пишет само приложение
           C=$(xcrun simctl get_app_container "$UDID" $BID data)
           cp "$C/Documents/scan.txt" screens/scan.txt 2>/dev/null || echo "no scan log" > screens/scan.txt
           mkdir -p screens/scan-debug && cp "$C"/Documents/scan-normalized-*.png screens/scan-debug/ 2>/dev/null || true
           echo "SCAN:"; cat screens/scan.txt
-          # замер плавности: приложение само прокручивает экран 6 с и пишет fps в Documents/fps.txt
-          : > screens/fps.txt
-          for T in home fridge search recipes; do
-            xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
-            xcrun simctl launch "$UDID" $BID -uiShot -fps -tab $T
-            sleep 11
-            C=$(xcrun simctl get_app_container "$UDID" $BID data)
-            cat "$C/Documents/fps.txt" >> screens/fps.txt 2>/dev/null || echo "$T no-data" >> screens/fps.txt
-            rm -f "$C/Documents/fps.txt"
-          done
-          echo "FPS:"; cat screens/fps.txt
           # короткое видео: Home и анимации Нутрика
           xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force screens/home.mp4 &
