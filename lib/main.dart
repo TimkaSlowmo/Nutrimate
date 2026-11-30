@@ -27,7 +27,7 @@ Future<void> main(List<String> args) async {
 }
 
 // Номер версии: ночной агент увеличивает его на 1 при каждом обновлении.
-const appVersion = 36;
+const appVersion = 38;
 
 /// Платформа для сервера Нутрика (заголовок x-nutrimate-client: android/36, windows/36, web/36…).
 String get clientPlatform => kIsWeb
