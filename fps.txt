@@ -1,0 +1,4 @@
+home avg=59.0 min=16 hitches=3 frames=354 scrolled=0pt
+fridge avg=58.7 min=26 hitches=8 frames=352 scrolled=370pt
+search avg=58.5 min=12 hitches=4 frames=351 scrolled=274pt
+recipes avg=59.2 min=24 hitches=4 frames=355 scrolled=864pt

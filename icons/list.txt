@@ -1,0 +1,537 @@
+Agar-Agar — agar_agar
+Allspice — allspice
+Almond Butter — almond_butter
+Almond Flour — almond_flour
+Almond Milk — almond_milk
+Almonds — almonds
+American Cheese — american_cheese
+Amla — amla
+Anchovies — anchovies
+Anchovy Paste — anchovy_paste
+Apple Cider Vinegar — apple_cider_vinegar
+Apricot — apricot
+Apricot Jam — apricot_jam
+Arctic Char — arctic_char
+Artichoke — artichoke
+Arugula — arugula
+BBQ Sauce — bbq_sauce
+Baked Beans — baked_beans
+Baked Milk — baked_milk
+Baking Powder — baking_powder
+Baking Soda — baking_soda
+Balsamic Vinegar — balsamic
+Baltic Sprats — baltic_sprats
+Bamboo Fungus — bamboo_fungus
+Barramundi — barramundi
+Basil — basil
+Bay Leaf — bay_leaf
+Beef — beef
+Beef Jerky — beef_jerky
+Beef Ribeye — beef_ribeye
+Beef Tongue — beef_tongue
+Bird's Eye Chili — birds_eye_chili
+Black Beans — black_beans
+Black Currant — black_currant
+Black Olives — black_olives
+Black Pepper — black_pepper
+Black Radish — black_radish
+Black Sapote — black_sapote
+Black Sesame Paste — black_sesame_paste
+Black Sesame Seeds — black_sesame_seeds
+Black Tea — black_tea
+Black Truffle — black_truffle
+Blackberry — blackberry
+Blood Orange — blood_orange
+Blue Cheese — blue_cheese
+Blueberry Jam — blueberry_jam
+Boiled Sausage — boiled_sausage
+Bok Choy — bok_choy
+Bonito Flakes — bonito_flakes
+Bratwurst — bratwurst
+Brazil Nuts — brazil_nuts
+Brie — brie
+Brown Sugar — brown_sugar
+Brussels Sprouts — brussels_sprouts
+Buckwheat — buckwheat
+Buckwheat Flour — buckwheat_flour
+Bulgur — bulgur
+Burrata — burrata
+Butter — butter
+Buttermilk — buttermilk
+Butternut Squash — butternut_squash
+Cabbage — cabbage
+Cacao Fruit — cacao_fruit
+Camembert — camembert
+Canistel — canistel
+Canned Anchovies — canned_anchovies
+Canned Apricots — canned_apricots
+Canned Beans — canned_beans
+Canned Beets — canned_beets
+Canned Black Beans — canned_black_beans
+Canned Carrot — canned_carrot
+Canned Cherries — canned_cherries
+Canned Chickpeas — canned_chickpeas
+Canned Coconut Milk — canned_coconut_milk
+Canned Cod Liver — canned_cod_liver
+Canned Corn — canned_corn
+Canned Green Beans — canned_green_beans
+Canned Lentils — canned_lentils
+Canned Mackerel — canned_mackerel
+Canned Mandarins — canned_mandarins
+Canned Peaches — canned_peaches
+Canned Pears — canned_pears
+Canned Peas — canned_peas
+Canned Pineapple — canned_pineapple
+Canned Pink Salmon — canned_pink_salmon
+Canned Pumpkin — canned_pumpkin
+Canned Salmon — canned_salmon
+Canned Sardines — canned_sardines
+Canned Tomatoes — canned_tomatoes
+Canned Tuna — canned_tuna
+Capelin — capelin
+Capers — capers
+Caraway Seeds — caraway_seeds
+Cardamom — cardamom
+Carp — carp
+Cashew Butter — cashew_butter
+Cashews — cashews
+Castelvetrano Olives — castelvetrano_olives
+Catfish — catfish
+Cayenne Pepper — cayenne
+Celery — celery
+Century Eggs — century_eggs
+Cervelat — cervelat
+Champignons — champignons
+Chanterelles — chanterelles
+Cheddar Cheese — cheddar
+Cheese Curds — cheese_curds
+Cheese Slices — cheese_slices
+Cherimoya — cherimoya
+Cherry Jam — cherry_jam
+Cherry Vareniki — cherry_vareniki
+Chestnuts — chestnuts
+Chia Seeds — chia_seeds
+Chicken Breast — chicken_breast
+Chicken Drumsticks — chicken_drumsticks
+Chicken Liver — chicken_liver
+Chicken Thighs — chicken_thighs
+Chicken Wings — chicken_wings
+Chickpea Flour — chickpea_flour
+Chickpea Pasta — chickpea_pasta
+Chickpeas — chickpeas
+Chili Flakes — chili_flakes
+Chili Pepper — chili_pepper
+Chives — chives
+Chocolate Hazelnut Spread — choc_hazelnut_spread
+Chocolate Milk — chocolate_milk
+Chocolate Spread — chocolate_spread
+Chorizo — chorizo
+Chum Salmon — chum_salmon
+Cilantro — cilantro
+Cinnamon — cinnamon
+Clementine — clementine
+Cloves — cloves
+Cocoa Powder — cocoa_powder
+Coconut Milk — coconut_milk
+Cod — cod
+Coho Salmon — coho_salmon
+Condensed Milk — condensed_milk
+Cordyceps Mushrooms — cordyceps
+Coriander Seeds — coriander_seeds
+Corn Starch — corn_starch
+Corned Beef — corned_beef
+Cotija Cheese — cotija
+Cottage Cheese — cottage_cheese
+Couscous — couscous
+Cranberry — cranberry
+Cream Cheese — cream_cheese
+Cream Soup Base — cream_soup_base
+Cream of Tartar — cream_of_tartar
+Creme Fraiche — creme_fraiche
+Cucamelon — cucamelon
+Culinary Lavender — culinary_lavender
+Cumin — cumin
+Dates — dates
+Dijon Mustard — dijon_mustard
+Dill — dill
+Doktorskaya Sausage — doktorskaya
+Dorado — dorado
+Dragon Fruit — dragon_fruit
+Dried Apples — dried_apples
+Dried Apricots — dried_apricots
+Dried Basil — dried_basil
+Dried Blueberries — dried_blueberries
+Dried Cherries — dried_cherries
+Dried Cranberries — dried_cranberries
+Dried Dill — dried_dill
+Dried Figs — dried_figs
+Dried Fish — dried_fish
+Dried Mango — dried_mango
+Dried Mint — dried_mint
+Dried Parsley — dried_parsley
+Dried Pineapple — dried_pineapple
+Drinking Yogurt — drinking_yogurt
+Duck Eggs — duck_eggs
+Durian — durian
+Edam — edam
+Edible Flowers — edible_flowers
+Eel — eel
+Egg Whites — egg_whites
+Elderflower Cordial — elderflower_cordial
+Emmental — emmental
+Enoki Mushrooms — enoki
+Evaporated Milk — evaporated_milk
+Farfalle — farfalle
+Feijoa — feijoa
+Fennel — fennel
+Fennel Seeds — fennel_seeds
+Fenugreek Leaves — fenugreek_leaves
+Feta — feta
+Fig — fig
+Fish Fingers — fish_fingers
+Fish Roe — fish_roe
+Fish Sauce — fish_sauce
+Flax Seeds — flax_seeds
+Flounder — flounder
+Flour — flour
+Fontina — fontina
+Frankfurters — frankfurters
+Fresh Sardines — fresh_sardines
+Fried Tofu — fried_tofu
+Frozen Fish Fillet — frozen_fish_fillet
+Frozen Salmon — frozen_salmon
+Fruit Yogurt — fruit_yogurt
+Fusilli — fusilli
+Garlic Sauce — garlic_sauce
+Gelatin — gelatin
+Ghee — ghee
+Ginger Powder — ginger_powder
+Goat Cheese — goat_cheese
+Goat Milk — goat_milk
+Gochujang — gochujang
+Goji Berries — goji
+Golden Beets — golden_beets
+Golden Raspberries — golden_raspberries
+Goose Eggs — goose_eggs
+Gooseberry — gooseberry
+Gorgonzola — gorgonzola
+Gouda — gouda
+Grainy Mustard — grainy_mustard
+Granadilla — granadilla
+Grape Leaves — grape_leaves
+Grapefruit — grapefruit
+Grated Cheese — grated_cheese
+Greek Yogurt — greek_yogurt
+Green Lentils — green_lentils
+Green Olives — green_olives
+Green Peppercorns — green_peppercorns
+Green Tea — green_tea
+Ground Beef — ground_beef
+Ground Chicken — ground_chicken
+Ground Lamb — ground_lamb
+Ground Turkey — ground_turkey
+Grouper — grouper
+Gruyere — gruyere
+Guava — guava
+Gyoza — gyoza
+Habanero — habanero
+Haddock — haddock
+Hake — hake
+Halibut — halibut
+Halloumi — halloumi
+Ham — ham
+Harissa — harissa
+Havarti — havarti
+Hazelnuts — hazelnuts
+Heavy Cream — heavy_cream
+Hemp Seeds — hemp_seeds
+Herring — herring
+Hoisin Sauce — hoisin_sauce
+Hop Shoots — hop_shoots
+Horseradish — horseradish
+Horseradish Sauce — horseradish_sauce
+Hot Sauce — hot_sauce
+Ice Cream Cones — ice_cream_cones
+Italian Herbs — italian_herbs
+Jackfruit — jackfruit
+Jalapeno — jalapeno
+Jarlsberg — jarlsberg
+John Dory — john_dory
+Jujube — jujube
+Jute Leaves — jute_leaves
+Kalamata Olives — kalamata_olives
+Kale — kale
+Kamaboko — kamaboko
+Kefir — kefir
+Ketchup — ketchup
+Khinkali — khinkali
+Kidney Beans — kidney_beans
+Kielbasa — kielbasa
+Kimchi — kimchi
+King Oyster Mushrooms — king_oyster
+Kippers — kippers
+Kiwano — kiwano
+Kohlrabi — kohlrabi
+Kumquat — kumquat
+Lactose-Free Milk — lactose_free_milk
+Ladyfingers — ladyfingers
+Lamb Chops — lamb_chops
+Lard — lard
+Lasagna Sheets — lasagna_sheets
+Leek — leek
+Lemon Thyme — lemon_thyme
+Lemongrass — lemongrass
+Lentils — lentils
+Lettuce — lettuce
+Light Cream — light_cream
+Lime — lime
+Lingcod — lingcod
+Lingonberry — lingonberry
+Liver — liver
+Liver Pate — liver_pate
+Longan — longan
+Lychee — lychee
+MSG — msg
+Mac and Cheese — mac_and_cheese
+Maca Powder — maca_powder
+Macadamia — macadamia
+Macaroni — macaroni
+Mackerel — mackerel
+Mahi-Mahi — mahi_mahi
+Manchego — manchego
+Mango Chutney — mango_chutney
+Mangosteen — mangosteen
+Manti — manti
+Maqui Berries — maqui_berries
+Margarine — margarine
+Mascarpone — mascarpone
+Mayonnaise — mayonnaise
+Medjool Dates — medjool_dates
+Mentaiko — mentaiko
+Milk — milk
+Millet — millet
+Mimolette — mimolette
+Minced Pork — minced_pork
+Mint — mint
+Miso Paste — miso_paste
+Monkfish — monkfish
+Morels — morels
+Mortadella — mortadella
+Mozzarella — mozzarella
+Mulberry — mulberry
+Mung Beans — mung_beans
+Mustard — mustard
+Mustard Seeds — mustard_seeds
+Nigella Seeds — nigella_seeds
+Noni — noni
+Nori Sheets — nori
+Nutmeg — nutmeg
+Oat Flour — oat_flour
+Oat Milk — oat_milk
+Okra — okra
+Olive Oil — olive_oil
+Opah — opah
+Orange Marmalade — orange_marmalade
+Oregano — oregano
+Oyster Mushrooms — oyster_mushrooms
+Oyster Sauce — oyster_sauce
+Paneer — paneer
+Papaya — papaya
+Paprika — paprika
+Parmesan — parmesan
+Parsley — parsley
+Parsnip — parsnip
+Passion Fruit — passion_fruit
+Pastrami — pastrami
+Peanut Butter — peanut_butter
+Peanut Sauce — peanut_sauce
+Pearl Barley — pearl_barley
+Pecans — pecans
+Pecorino — pecorino
+Pectin — pectin
+Pelmeni — pelmeni
+Penne — penne
+Pepperoni — pepperoni
+Perch — perch
+Persimmon — persimmon
+Pesto — pesto
+Phyllo Dough — phyllo
+Pickled Beets — pickled_beets
+Pickled Herring — pickled_herring
+Pickled Mushrooms — pickled_mushrooms
+Pickled Radish — pickled_radish
+Pickled Tomatoes — pickled_tomatoes
+Pickles — pickles
+Pike — pike
+Pine Nuts — pine_nuts
+Pink Salmon — pink_salmon
+Pistachios — pistachios
+Plaice — plaice
+Plum — plum
+Poblano Pepper — poblano
+Pollock — pollock
+Pomelo — pomelo
+Poppy Seeds — poppy_seeds
+Porcini Mushrooms — porcini
+Pork — pork
+Pork Belly — pork_belly
+Pork Chops — pork_chops
+Pork Ribs — pork_ribs
+Portobello — portobello
+Potato Starch — potato_starch
+Powdered Sugar — powdered_sugar
+Prickly Pear — prickly_pear
+Processed Cheese — processed_cheese
+Prosciutto — prosciutto
+Protein Powder — protein_powder
+Provolone — provolone
+Prunes — prunes
+Puff Pastry — puff_pastry
+Pumpkin Spice — pumpkin_spice
+Quail Eggs — quail_eggs
+Queso Fresco — queso_fresco
+Quince — quince
+Quinoa — quinoa
+Raclette Cheese — raclette
+Raisins — raisins
+Rambutan — rambutan
+Raspberry — raspberry
+Red Cabbage — red_cabbage
+Red Caviar — red_caviar
+Red Currant — red_currant
+Red Lentils — red_lentils
+Red Pesto — red_pesto
+Red Snapper — red_snapper
+Rhubarb — rhubarb
+Rice Flour — rice_flour
+Rice Vinegar — rice_vinegar
+Ricotta — ricotta
+Rigatoni — rigatoni
+Roast Beef — roast_beef
+Rockfish — rockfish
+Roquefort — roquefort
+Rose Hips — rose_hips
+Rose Water — rose_water
+Rosehip — rosehip
+Rosemary — rosemary
+Ryazhenka — ryazhenka
+Rye Flour — rye_flour
+Sablefish — sablefish
+Saffron — saffron
+Sage — sage
+Salad Burnet — salad_burnet
+Salak — salak
+Salami — salami
+Salmon — salmon
+Salo — salo
+Salsa — salsa
+Salt Cod — salt_cod
+Salted Butter — salted_butter
+Salted Egg Yolks — salted_egg_yolks
+Salted Herring — salted_herring
+Salted Salmon — salted_salmon
+Sauerkraut — sauerkraut
+Sausages — sausages
+Scamorza — scamorza
+Scotch Bonnet — scotch_bonnet
+Sea Bass — sea_bass
+Sea Bream — sea_bream
+Sea Buckthorn — sea_buckthorn
+Semolina — semolina
+Sesame Oil — sesame_oil
+Sesame Seeds — sesame_seeds
+Shad — shad
+Shiitake Mushrooms — shiitake
+Shortcrust Pastry — shortcrust_pastry
+Shortening — shortening
+Skate — skate
+Skim Milk — skim_milk
+Skyr — skyr
+Smelt — smelt
+Smoked Cheese — smoked_cheese
+Smoked Mackerel — smoked_mackerel
+Smoked Oysters — smoked_oysters
+Smoked Paprika — smoked_paprika
+Smoked Salmon — smoked_salmon
+Smoked Sausage — smoked_sausage
+Smoked Trout — smoked_trout
+Snow Fungus — snow_fungus
+Sole — sole
+Sorrel — sorrel
+Sour Cream — sour_cream
+Soursop — soursop
+Soy Milk — soy_milk
+Soy Sauce — soy_sauce
+Soybeans — soybeans
+Spaghetti — spaghetti
+Spam — spam
+Spicy Ketchup — spicy_ketchup
+Spinach — spinach
+Split Peas — split_peas
+Sprats in Oil — sprats_in_oil
+Sprinkles — sprinkles
+Sriracha — sriracha
+Star Anise — star_anise
+Steak — steak
+Stilton — stilton
+Stracciatella — stracciatella
+Strawberry Jam — strawberry_jam
+String Cheese — string_cheese
+Sturgeon — sturgeon
+Sugar — sugar
+Sulguni — suluguni
+Sultanas — sultanas
+Suluguni — suluguni
+Sumac — sumac
+Sunflower Oil — sunflower_oil
+Sunflower Seed Butter — sunflower_seed_butter
+Sweet Relish — sweet_relish
+Swiss Cheese — swiss_cheese
+Swordfish — swordfish
+Syrniki — syrniki
+Tabasco — tabasco
+Tagliatelle — tagliatelle
+Tahini — tahini
+Taleggio — taleggio
+Tamarind — tamarind
+Tangerine — tangerine
+Tarragon — tarragon
+Tartar Sauce — tartar_sauce
+Teriyaki Sauce — teriyaki
+Thyme — thyme
+Tilapia — tilapia
+Tobiko — tobiko
+Tomato Paste — tomato_paste
+Tonka Beans — tonka_beans
+Trout — trout
+Tuna Steak — tuna_steak
+Tuna in Water — tuna_in_water
+Turbot — turbot
+Turmeric — turmeric
+Vanilla — vanilla
+Vanilla Extract — vanilla_extract
+Vanilla Sugar — vanilla_sugar
+Vanilla Yogurt — vanilla_yogurt
+Vareniki — vareniki
+Veal — veal
+Vegetable Oil — vegetable_oil
+Vinegar — vinegar
+Wahoo — wahoo
+Walnuts — walnuts
+Wasabi — wasabi
+Whipped Cream — whipped_cream
+White Beans — white_beans
+White Currant — white_currant
+White Sapote — white_sapote
+White Truffle — white_truffle
+Whole Chicken — whole_chicken
+Whole Milk — whole_milk
+Whole Wheat Flour — whole_wheat_flour
+Wine Cap Mushrooms — wine_cap_mushrooms
+Worcestershire Sauce — worcestershire
+Yeast — yeast
+Yellow Dragon Fruit — yellow_dragon_fruit
+Yellowtail — yellowtail
+Yogurt — yogurt
+Zander — zander
+Zucchini — zucchini
