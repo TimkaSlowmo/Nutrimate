@@ -217,7 +217,7 @@ class FoodDB(val foods: List<Food>, val recipes: List<Recipe>, val tips: Map<Str
         }
 
         fun openedRule(f: Food): Int? {
-            val n = f.name.lowercased()
+            val n = f.name.lowercase()
             val c = f.category
             fun has(vararg k: String) = k.any { n.contains(it) }
             val words = n.split(" ").toSet()

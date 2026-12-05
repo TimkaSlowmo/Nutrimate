@@ -118,7 +118,7 @@ fun ListAddSheet(close: () -> Unit, initialText: String = "") {
         lines = withContext(Dispatchers.Default) { QuickAdd.parse(t, db) }
     }
 
-    val rows = buildList {
+    val rows = buildList<FoundRow> {
         for (l in lines) {
             val f = chosen[l.source]?.let { store.db.byName[it] } ?: l.food ?: continue
             if (none { it.food == f }) add(FoundRow(l, f))
