@@ -1,0 +1,196 @@
+12-05 20:38:12.497 I/Choreographer( 5673): Skipped 101 frames!  The application may be doing too much work on its main thread.
+12-05 20:38:16.756 I/Choreographer( 5673): Skipped 250 frames!  The application may be doing too much work on its main thread.
+12-05 20:38:40.965 I/Choreographer( 2029): Skipped 50 frames!  The application may be doing too much work on its main thread.
+12-05 20:38:43.928 I/Choreographer( 6333): Skipped 93 frames!  The application may be doing too much work on its main thread.
+12-05 20:38:46.554 I/Choreographer(  919): Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-05 20:38:47.867 I/Choreographer( 6333): Skipped 231 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:00.198 I/Choreographer( 6513): Skipped 76 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:04.913 I/Choreographer( 6513): Skipped 278 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:14.976 I/Choreographer( 6985): Skipped 131 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:18.615 I/Choreographer( 6985): Skipped 214 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:26.777 I/Choreographer( 7113): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:29.700 I/Choreographer( 7113): Skipped 172 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:39.121 I/Choreographer( 7193): Skipped 82 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:41.814 I/Choreographer( 7193): Skipped 159 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:52.519 I/Choreographer( 7266): Skipped 83 frames!  The application may be doing too much work on its main thread.
+12-05 20:39:57.049 I/Choreographer( 7266): Skipped 268 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:03.649 I/Choreographer( 7338): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:06.530 I/Choreographer( 7338): Skipped 170 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:09.246 I/Choreographer( 7338): Skipped 106 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:16.660 I/Choreographer( 7410): Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:19.664 I/Choreographer( 7410): Skipped 174 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:20.434 I/Choreographer( 7410): Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:21.145 I/Choreographer( 7410): Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:21.716 I/Choreographer( 7410): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:22.831 I/Choreographer( 7410): Skipped 65 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:28.289 I/Choreographer( 7471): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:31.181 I/Choreographer( 7471): Skipped 170 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:33.091 I/Choreographer( 7471): Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:42.037 I/Choreographer( 7532): Skipped 98 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:44.928 I/Choreographer( 7532): Skipped 170 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:47.075 I/Choreographer( 7532): Skipped 65 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:53.449 I/Choreographer( 7601): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:56.497 I/Choreographer( 7601): Skipped 180 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:57.576 I/Choreographer( 7601): Skipped 64 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:58.440 I/Choreographer( 7601): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-05 20:40:59.085 I/Choreographer( 7601): Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:04.713 I/Choreographer( 7668): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:07.753 I/Choreographer( 7668): Skipped 179 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:10.000 I/Choreographer( 7668): Skipped 119 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:17.650 I/Choreographer( 7729): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:20.696 I/Choreographer( 7729): Skipped 180 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:21.467 I/Choreographer( 7729): Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:22.293 I/Choreographer( 7729): Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:23.797 I/Choreographer( 7729): Skipped 89 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:29.683 I/Choreographer( 7790): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:32.556 I/Choreographer( 7790): Skipped 168 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:41.287 I/Choreographer( 7865): Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:45.467 I/Choreographer( 7865): Skipped 247 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:46.801 I/Choreographer( 7865): Skipped 46 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:53.655 I/Choreographer( 7926): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:58.082 I/Choreographer( 7926): Skipped 262 frames!  The application may be doing too much work on its main thread.
+12-05 20:41:58.781 I/Choreographer( 7926): Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:00.224 I/Choreographer( 7926): Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:04.641 I/Choreographer( 7986): Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:08.445 I/Choreographer( 7986): Skipped 225 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:18.392 I/Choreographer( 8049): Skipped 79 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:20.718 I/Choreographer( 8049): Skipped 134 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:29.761 I/Choreographer( 8119): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:32.760 I/Choreographer( 8119): Skipped 177 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:33.334 I/Choreographer( 8119): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:35.020 I/Choreographer( 8119): Skipped 62 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:35.551 I/Choreographer( 8119): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:43.487 I/Choreographer( 8180): Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:46.429 I/Choreographer( 8180): Skipped 173 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:48.952 I/Choreographer( 8180): Skipped 89 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:56.484 I/Choreographer( 8241): Skipped 96 frames!  The application may be doing too much work on its main thread.
+12-05 20:42:59.695 I/Choreographer( 8241): Skipped 189 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:08.547 I/Choreographer( 8667): Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:11.591 I/Choreographer( 8667): Skipped 179 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:12.980 I/Choreographer( 8667): Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:13.937 I/Choreographer( 8667): Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:21.672 I/Choreographer( 8767): Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:24.508 I/Choreographer( 8767): Skipped 166 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:25.050 I/Choreographer( 8767): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:26.726 I/Choreographer( 8767): Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:27.691 I/Choreographer( 8767): Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:33.546 I/Choreographer( 8831): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:36.509 I/Choreographer( 8831): Skipped 175 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:37.221 I/Choreographer( 8831): Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:37.947 I/Choreographer( 8831): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:38.754 I/Choreographer( 8831): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:46.714 I/Choreographer( 8889): Skipped 93 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:49.638 I/Choreographer( 8889): Skipped 171 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:51.685 I/Choreographer( 8889): Skipped 64 frames!  The application may be doing too much work on its main thread.
+12-05 20:43:52.721 I/Choreographer( 8889): Skipped 61 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:00.593 I/Choreographer( 8957): Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:03.406 I/Choreographer( 8957): Skipped 165 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:04.801 I/Choreographer( 8957): Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:13.524 I/Choreographer( 9013): Skipped 83 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:16.347 I/Choreographer( 9013): Skipped 166 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:17.078 I/Choreographer( 9013): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:19.102 I/Choreographer( 9013): Skipped 86 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:19.887 I/Choreographer( 9013): Skipped 46 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:25.890 I/Choreographer( 9075): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:28.842 I/Choreographer( 9075): Skipped 174 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:29.979 I/Choreographer( 9075): Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:32.028 I/Choreographer( 9075): Skipped 101 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:40.785 I/Choreographer( 9138): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:43.746 I/Choreographer( 9138): Skipped 174 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:45.681 I/Choreographer( 9138): Skipped 74 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:53.145 I/Choreographer( 9196): Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-05 20:44:57.192 I/Choreographer( 9196): Skipped 239 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:05.107 I/Choreographer( 9266): Skipped 88 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:09.358 I/Choreographer( 9266): Skipped 251 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:11.126 I/Choreographer( 9266): Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:16.867 I/Choreographer( 9330): Skipped 88 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:20.023 I/Choreographer( 9330): Skipped 185 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:29.265 I/Choreographer( 9391): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:32.100 I/Choreographer( 9391): Skipped 167 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:33.510 I/Choreographer( 9391): Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:41.302 I/Choreographer( 9468): Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:44.245 I/Choreographer( 9468): Skipped 173 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:46.368 I/Choreographer( 9468): Skipped 54 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:53.953 I/Choreographer( 9526): Skipped 82 frames!  The application may be doing too much work on its main thread.
+12-05 20:45:57.524 I/Choreographer( 9526): Skipped 209 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:05.798 I/Choreographer( 9589): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:08.650 I/Choreographer( 9589): Skipped 168 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:18.014 I/Choreographer( 9647): Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:21.025 I/Choreographer( 9647): Skipped 176 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:29.810 I/Choreographer( 9711): Skipped 81 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:32.783 I/Choreographer( 9711): Skipped 170 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:40.950 I/Choreographer( 9768): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:44.591 I/Choreographer( 9768): Skipped 215 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:53.202 I/Choreographer( 9829): Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-05 20:46:57.386 I/Choreographer( 9829): Skipped 247 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:05.089 I/Choreographer( 9891): Skipped 91 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:09.308 I/Choreographer( 9891): Skipped 249 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:09.832 I/Choreographer( 9891): Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:11.004 I/Choreographer( 9891): Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:16.687 I/Choreographer( 9951): Skipped 80 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:20.068 I/Choreographer( 9951): Skipped 199 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:28.619 I/Choreographer(10022): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:31.538 I/Choreographer(10022): Skipped 172 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:32.071 I/Choreographer(10022): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:33.808 I/Choreographer(10022): Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:41.758 I/Choreographer(10083): Skipped 87 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:44.650 I/Choreographer(10083): Skipped 170 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:45.945 I/Choreographer(10083): Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:54.491 I/Choreographer(10145): Skipped 91 frames!  The application may be doing too much work on its main thread.
+12-05 20:47:57.750 I/Choreographer(10145): Skipped 192 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:07.082 I/Choreographer(10206): Skipped 82 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:10.507 I/Choreographer(10206): Skipped 201 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:17.817 I/Choreographer(10268): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:20.598 I/Choreographer(10268): Skipped 163 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:28.786 I/Choreographer(10330): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:33.058 I/Choreographer(10330): Skipped 252 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:41.353 I/Choreographer(10389): Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:45.571 I/Choreographer(10389): Skipped 250 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:46.263 I/Choreographer(10389): Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:47.414 I/Choreographer(10389): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:52.078 I/Choreographer(10449): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:55.889 I/Choreographer(10449): Skipped 225 frames!  The application may be doing too much work on its main thread.
+12-05 20:48:57.122 I/Choreographer(10449): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:03.965 I/Choreographer(10510): Skipped 82 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:07.137 I/Choreographer(10510): Skipped 187 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:15.853 I/Choreographer(10571): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:18.761 I/Choreographer(10571): Skipped 171 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:19.375 I/Choreographer(10571): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:21.016 I/Choreographer(10571): Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:29.203 I/Choreographer(10630): Skipped 94 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:32.145 I/Choreographer(10630): Skipped 173 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:33.304 I/Choreographer(10630): Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:34.227 I/Choreographer(10630): Skipped 55 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:40.747 I/Choreographer(10690): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:43.332 I/Choreographer(10690): Skipped 152 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:53.806 I/Choreographer(10751): Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:56.850 I/Choreographer(10751): Skipped 179 frames!  The application may be doing too much work on its main thread.
+12-05 20:49:59.106 I/Choreographer(10751): Skipped 119 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:07.864 I/Choreographer(10812): Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:10.877 I/Choreographer(10812): Skipped 178 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:11.932 I/Choreographer(10812): Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:14.088 I/Choreographer(10812): Skipped 103 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:24.723 I/Choreographer(10877): Skipped 85 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:27.597 I/Choreographer(10877): Skipped 169 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:28.415 I/Choreographer(10877): Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:38.420 I/Choreographer(10937): Skipped 92 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:41.418 I/Choreographer(10937): Skipped 176 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:50.524 I/Choreographer(10996): Skipped 94 frames!  The application may be doing too much work on its main thread.
+12-05 20:50:53.323 I/Choreographer(10996): Skipped 164 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:02.689 I/Choreographer(11054): Skipped 95 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:06.398 I/Choreographer(11054): Skipped 219 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:07.267 I/Choreographer(11054): Skipped 51 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:14.402 I/Choreographer(11115): Skipped 79 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:17.239 I/Choreographer(11115): Skipped 166 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:17.914 I/Choreographer(11115): Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:19.338 I/Choreographer(11115): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:28.680 I/Choreographer(11208): Skipped 91 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:31.900 I/Choreographer(11208): Skipped 188 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:34.017 I/Choreographer(11208): Skipped 98 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:34.595 I/Choreographer(11208): Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:35.199 I/Choreographer(11208): Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:35.726 I/Choreographer(11208): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:46.453 I/Choreographer( 1194): Skipped 54 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:48.759 I/Choreographer( 1194): Skipped 79 frames!  The application may be doing too much work on its main thread.
+12-05 20:51:51.210 I/Choreographer(11766): Skipped 218 frames!  The application may be doing too much work on its main thread.
+12-05 20:52:13.187 I/Choreographer(11856): Skipped 138 frames!  The application may be doing too much work on its main thread.
