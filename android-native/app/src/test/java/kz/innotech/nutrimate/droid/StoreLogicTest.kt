@@ -73,7 +73,7 @@ class StoreLogicTest {
         val dir = File.createTempFile("nutrimate", "").apply { delete(); mkdirs() }
         val file = File(dir, "nutrimate.json").apply { writeText("{broken") }
         val fresh = Repository(file).load()
-        assertEquals(AppData(deviceId = fresh.deviceId), fresh)
+        assertEquals(AppData(deviceId = fresh.deviceId, stats = fresh.stats), fresh) // номер и дата начала серии — свои у каждой копии
         assertTrue("копия битого файла", dir.listFiles()!!.any { it.name.contains(".broken-") })
     }
 }
