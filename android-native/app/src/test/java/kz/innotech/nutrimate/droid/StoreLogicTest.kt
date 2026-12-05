@@ -70,7 +70,7 @@ class StoreLogicTest {
         // мягкая миграция: незнакомые поля и отсутствие новых не ломают чтение
         val old = Repository.decode("""{"shopping":["Milk"],"fieldFromTheFuture":1}""")
         assertEquals(listOf("Milk"), old.shopping)
-        val dir = File.createTempFile("nm", "").apply { delete(); mkdirs() }
+        val dir = File.createTempFile("nutrimate", "").apply { delete(); mkdirs() }
         val file = File(dir, "nutrimate.json").apply { writeText("{broken") }
         assertEquals(AppData(), Repository(file).load())
         assertTrue("копия битого файла", dir.listFiles()!!.any { it.name.contains(".broken-") })
