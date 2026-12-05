@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.NutriMate" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:colorAccent">@color/brand</item>
+    </style>
+</resources>

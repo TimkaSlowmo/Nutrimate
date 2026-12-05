@@ -1,0 +1,8 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+# иконки продуктов и шрифты генерируются при сборке из assets/ (tools/export_icons.py)
+app/src/main/res/drawable-nodpi/fi_*
