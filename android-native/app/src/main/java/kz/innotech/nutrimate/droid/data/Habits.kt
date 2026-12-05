@@ -35,6 +35,16 @@ class Habits(private val events: List<MemoryEvent>, private val now: Long = now(
         events.filter { it.kind == "add" && it.name == name }.takeLast(5).mapNotNull { it.storage }
             .groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
+    /** Обычное время приёма пищи (минуты от полуночи) по записям «съел»; null — пока мало данных. */
+    fun mealMinutes(from: Int, to: Int): Int? {
+        val times = events.filter { it.kind == "eat" || it.kind == "cook" }
+            .map { SmartNotify.minuteOfDay(it.date) }
+            .filter { it >= from && it < to }.sorted()
+        if (times.size < 5) return null
+        return times[times.size / 2] / 15 * 15
+    }
+
+    /** Прибавка к рейтингу рецепта: уже готовил — выше. */
     fun cookedBonus(): Map<String, Int> =
         events.filter { it.kind == "cook" }.groupingBy { it.name }.eachCount().mapValues { min(3, it.value) * 8 }
 

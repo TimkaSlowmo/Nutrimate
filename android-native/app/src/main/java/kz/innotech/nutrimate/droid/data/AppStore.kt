@@ -75,6 +75,12 @@ class AppStore(
 
     var feedback: (Haptic) -> Unit = {}
 
+    /** Системный планировщик уведомлений; в режиме снимков и тестах — null. */
+    var reminders: ReminderGateway? = null
+    private var reminderJob: Job? = null
+    /** Рецепт, который надо открыть в режиме готовки (кнопка «Готовить» в уведомлении). */
+    var cookRequest by mutableStateOf<Recipe?>(null)
+
     val db: FoodDB get() = FoodDB.shared
 
     init {
@@ -100,6 +106,10 @@ class AppStore(
     fun updateProfile(block: (Profile) -> Profile) = update { it.copy(profile = block(it.profile)) }
 
     private fun scheduleSave() {
+        if (reminders != null) {
+            reminderJob?.cancel()
+            reminderJob = scope.launch { delay(2000); refreshReminders() }
+        }
         saveJob?.cancel()
         saveJob = scope.launch { delay(400); val d = _data; withContext(Dispatchers.IO) { repo.save(d) } }
     }
@@ -555,10 +565,80 @@ class AppStore(
         val lang = data.language
         data = AppData(language = lang)
         saveNow()
+        reminders?.clear()
+    }
+
+    // ── Уведомления ──
+
+    /** Перепланировать уведомления и запомнить, какие блюда в них предложены. */
+    fun refreshReminders() {
+        val gateway = reminders ?: return
+        if (demoMode || !data.notifications) return
+        val dishes = SmartNotify.rememberDishes(data.plannedDishes, gateway.reschedule(data))
+        // без этой проверки сохранение зациклилось бы: изменение data снова планирует уведомления
+        if (dishes != data.plannedDishes) update { it.copy(plannedDishes = dishes) }
+    }
+
+    fun turnNotificationsOff() {
+        update { it.copy(notifications = false, notifyAsked = true) }
+        reminders?.clear()
+    }
+
+    /** Ответ на запрос разрешения при включении уведомлений. */
+    fun answerNotifications(granted: Boolean) {
+        update { it.copy(notifications = granted, notifyAsked = true) }
+        if (granted) {
+            refreshReminders()
+            say(L("🔔 Nutrik will suggest what to cook at the right time"))
+        } else {
+            reminders?.clear()
+            say(L("Notifications are off in iPhone Settings"))
+        }
+    }
+
+    fun skipNotificationsToday() {
+        update { it.copy(notifySkipDay = SmartNotify.dayKey(now())) }
+        saveNow()
+        refreshReminders()
     }
 
     fun finishTutorial() = updateProfile { it.copy(tutorialDone = true) }
     fun replayTutorial() = updateProfile { it.copy(tutorialDone = false) }
+
+    // ── Чат с Нутриком ──
+    /** Нутрик «печатает». */
+    var chatTyping by mutableStateOf(false)
+        private set
+
+    /**
+     * Сообщение в чат. Команды (покупки, «не люблю», действия) — локально; остальное — онлайн-ИИ, при любой
+     * проблеме — офлайн-Нутрик. Идёт в области приложения: ответ допишется, даже если лист чата закрыли.
+     */
+    fun sendChat(raw: String, onReply: (NutrikReply) -> Unit = {}) {
+        val text = raw.trim()
+        if (text.isEmpty() || chatTyping) return
+        feedback(Haptic.SOFT)
+        update { it.copy(chat = it.chat + ChatMessage(text = text, fromUser = true)) }
+        chatTyping = true
+        val started = now()
+        scope.launch {
+            try {
+                val ai = if (NutrikBrain.isLocalCommand(text, db)) null else NutrikAI.ask(this@AppStore)
+                val wait = 550 + (0..400).random() - (now() - started)
+                if (wait > 0) delay(wait)
+                val reply = ai ?: NutrikBrain.reply(text, this@AppStore)
+                chatTyping = false
+                onReply(reply)
+                update { it.copy(chat = (it.chat + ChatMessage(text = reply.text, fromUser = false, recipe = reply.recipe, ai = if (ai != null) true else null)).takeLast(CHAT_LIMIT)) }
+                feedback(Haptic.LIGHT)
+                checkMedals()
+            } finally {
+                chatTyping = false
+            }
+        }
+    }
+
+    fun clearChat() = update { it.copy(chat = emptyList()) }
 
     // ── Задания и достижения ──
     fun act(kind: String, n: Int = 1) = update { it.copy(acts = (it.acts + ActEvent(kind, n)).takeLast(300)) }
@@ -609,6 +689,7 @@ class AppStore(
     companion object {
         const val LEFTOVER_DAYS = 3
         const val PLAN_WINDOW = 4
+        const val CHAT_LIMIT = 80
 
         fun joinedDate(d: AppData): Long = d.profile.joined
             ?: (d.weights.map { it.date } + d.log.map { it.date } + d.events.map { it.date } + d.pantry.map { it.added } + d.stats.streakStart).minOrNull()

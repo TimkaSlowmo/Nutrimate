@@ -3,6 +3,7 @@ package kz.innotech.nutrimate.droid.ui
 import kz.innotech.nutrimate.droid.data.AppStore
 import kz.innotech.nutrimate.droid.data.FoodDB
 import kz.innotech.nutrimate.droid.data.QuickAdd
+import kz.innotech.nutrimate.droid.ui.nutrik.ChatScreen
 import kz.innotech.nutrimate.droid.ui.profile.BodyScreen
 import kz.innotech.nutrimate.droid.ui.profile.ChallengesScreen
 import kz.innotech.nutrimate.droid.ui.profile.EcoImpactScreen
@@ -25,6 +26,7 @@ object ShotSheets {
         val db = FoodDB.shared
         fun recipe(name: String) = db.recipeByName[name] ?: db.recipes.first()
         when (shot.sheet) {
+            "chat" -> sheets.show { c -> ChatScreen(c) }
             "body" -> sheets.show { c -> BodyScreen(c) }
             "eco" -> sheets.show { c -> EcoImpactScreen(c) }
             "shopping" -> sheets.show { c -> ShoppingScreen(c) }

@@ -32,6 +32,8 @@ import kz.innotech.nutrimate.droid.l10n.AppLang
 import kz.innotech.nutrimate.droid.l10n.L
 import kz.innotech.nutrimate.droid.l10n.L10n
 import kz.innotech.nutrimate.droid.l10n.N
+import kz.innotech.nutrimate.droid.notify.AndroidReminders
+import kz.innotech.nutrimate.droid.notify.Reminders
 import kz.innotech.nutrimate.droid.ui.AppTab
 import kz.innotech.nutrimate.droid.ui.LocalStore
 import kz.innotech.nutrimate.droid.ui.Root
@@ -58,13 +60,17 @@ class AppViewModel(app: Application, saved: SavedStateHandle) : AndroidViewModel
     /** `shot` — режим скриншотов CI (только debug): демо-данные в отдельном файле, настоящие не трогаются. */
     fun store(shot: Intent?): AppStore = created ?: run {
         val dir = getApplication<Application>().filesDir
-        val s = if (shot == null) AppStore(Repository(File(dir, "nutrimate.json")), viewModelScope)
+        val s = if (shot == null) AppStore(Repository(Reminders.dataFile(getApplication())), viewModelScope).also {
+            it.reminders = AndroidReminders(getApplication())
+            Reminders.live = it
+        }
         else {
             val demo = DemoData.make(
                 DemoData.Options(
                     onboarding = shot.getBooleanExtra("onboarding", false), tutorial = shot.getBooleanExtra("tutorial", false),
                     lang = AppLang.entries.firstOrNull { it.code == shot.getStringExtra("lang") } ?: AppLang.EN,
                     dark = shot.getBooleanExtra("dark", false), empty = shot.getBooleanExtra("empty", false),
+                    notifyAsk = shot.getBooleanExtra("notifyAsk", false),
                 ),
             )
             AppStore(Repository(File(dir, "nutrimate-uishot.json")), viewModelScope, initial = demo, demoMode = true).also { st ->
@@ -77,6 +83,20 @@ class AppViewModel(app: Application, saved: SavedStateHandle) : AndroidViewModel
     }
 
     fun save() { created?.saveNow() }
+
+    fun refreshReminders() { created?.refreshReminders() }
+
+    /** Нажатие на уведомление или «Готовить»: убрать его и открыть рецепт. */
+    fun openNotification(intent: Intent) {
+        val store = created ?: return
+        val id = intent.getStringExtra(Reminders.EXTRA_ID) ?: return
+        Reminders.dismiss(getApplication(), id)
+        intent.getStringExtra(Reminders.EXTRA_RECIPE)?.let { FoodDB.shared.recipeByName[it] }?.let { store.cookRequest = it }
+    }
+
+    override fun onCleared() {
+        if (Reminders.live === created) Reminders.live = null
+    }
 }
 
 class MainActivity : ComponentActivity() {
@@ -89,6 +109,8 @@ class MainActivity : ComponentActivity() {
         val store = model.store(shot)
         val haptics = Haptics(applicationContext)
         store.feedback = haptics::play
+        // после пересоздания и из списка недавних приходит тот же старый intent — второй раз не открываем
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) model.openNotification(intent)
         OnboardingShot.step = shot?.getIntExtra("obStep", 0)?.coerceIn(0, 4) ?: 0
         if (savedInstanceState == null) {
             ProfileShot.push = shot?.getStringExtra("push")
@@ -125,8 +147,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        model.openNotification(intent)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        model.refreshReminders()
+    }
+
     override fun onStop() {
         super.onStop()
+        model.refreshReminders() // отложенное перепланирование могло не успеть
         model.save() // гарантированно сохраняем при сворачивании
     }
 }

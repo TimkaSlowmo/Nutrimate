@@ -26,12 +26,14 @@ import androidx.compose.ui.unit.dp
 import kz.innotech.nutrimate.droid.data.FoodDB
 import kz.innotech.nutrimate.droid.data.Haptic
 import kz.innotech.nutrimate.droid.data.PantryGroup
+import kz.innotech.nutrimate.droid.data.SmartNotify
 import kz.innotech.nutrimate.droid.data.StorageKind
 import kz.innotech.nutrimate.droid.data.WasteReason
 import kz.innotech.nutrimate.droid.l10n.L
 import kz.innotech.nutrimate.droid.ui.AppTab
 import kz.innotech.nutrimate.droid.ui.LocalNav
 import kz.innotech.nutrimate.droid.ui.LocalStore
+import kz.innotech.nutrimate.droid.ui.notify.NotifyAskCard
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikMood
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikView
 import kz.innotech.nutrimate.droid.ui.theme.ActionItem
@@ -85,6 +87,7 @@ fun FridgeScreen() {
                 }
             }
         } else {
+            if (SmartNotify.shouldAsk(store.data)) item(key = "notifyAsk") { NotifyAskCard(Modifier.animateItem().padding(bottom = 22.dp)) }
             itemsIndexed(items, key = { _, g -> g.id }) { i, g ->
                 val shape = RoundedCornerShape(
                     topStart = if (i == 0) 11.dp else 0.dp, topEnd = if (i == 0) 11.dp else 0.dp,

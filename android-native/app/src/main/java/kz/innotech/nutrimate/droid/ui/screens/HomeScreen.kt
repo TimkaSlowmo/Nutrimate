@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kz.innotech.nutrimate.droid.data.AppStore
 import kz.innotech.nutrimate.droid.data.Recipe
+import kz.innotech.nutrimate.droid.data.SmartNotify
 import kz.innotech.nutrimate.droid.l10n.AppLang
 import kz.innotech.nutrimate.droid.l10n.L
 import kz.innotech.nutrimate.droid.l10n.LK
@@ -47,6 +48,7 @@ import kz.innotech.nutrimate.droid.l10n.N
 import kz.innotech.nutrimate.droid.ui.AppTab
 import kz.innotech.nutrimate.droid.ui.LocalNav
 import kz.innotech.nutrimate.droid.ui.LocalStore
+import kz.innotech.nutrimate.droid.ui.notify.NotifyAskCard
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikMood
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikSays
 import kz.innotech.nutrimate.droid.ui.recipes.PlanScreen
@@ -143,6 +145,7 @@ fun HomeScreen() {
                 val line = tipIndex?.let { L(tips[it % tips.size]) to NutrikMood.HAPPY } ?: nutrikLine(store)
                 NutrikSays(line.first, line.second, onTap = { tipIndex = (tipIndex ?: -1) + 1 })
             }
+            if (SmartNotify.shouldAsk(store.data)) item(key = "notifyAsk") { NotifyAskCard(Modifier.animateItem()) }
             item(key = "rescue") { RescueCard(store) }
             recipeOfDay(store)?.let { (r, rescues) -> item(key = "recipe") { RecipeOfDayCard(r, rescues) { nav.openRecipe(r.name) } } }
             item(key = "kcal") {

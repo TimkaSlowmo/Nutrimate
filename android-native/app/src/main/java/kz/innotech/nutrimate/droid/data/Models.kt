@@ -166,7 +166,14 @@ data class NotifySettings(
     val expiring: Boolean = true, val meals: Boolean = true, val shopping: Boolean = true, val weekly: Boolean = true,
     val breakfast: Int = 8 * 60 + 30, val lunch: Int = 13 * 60, val dinner: Int = 19 * 60,
     val mealsCustom: Boolean = false, val quietFrom: Int = 22 * 60, val quietTo: Int = 8 * 60,
-)
+) {
+    /** Тихие часы (могут переходить через полночь). */
+    fun isQuiet(minute: Int): Boolean = when {
+        quietFrom == quietTo -> false
+        quietFrom < quietTo -> minute >= quietFrom && minute < quietTo
+        else -> minute >= quietFrom || minute < quietTo
+    }
+}
 
 enum class BMICategory(val key: String, val emoji: String) {
     UNDER(LK("Underweight"), "🪶"), NORMAL(LK("Healthy weight"), "💚"), OVER(LK("Overweight"), "🟠"), OBESE(LK("Obesity"), "❤️‍🩹");

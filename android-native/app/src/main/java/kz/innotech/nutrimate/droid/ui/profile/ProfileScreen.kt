@@ -51,12 +51,15 @@ import kotlinx.coroutines.delay
 import kz.innotech.nutrimate.droid.data.AppAppearance
 import kz.innotech.nutrimate.droid.data.Haptic
 import kz.innotech.nutrimate.droid.data.Medal
+import kz.innotech.nutrimate.droid.data.NutrikAI
+import kz.innotech.nutrimate.droid.ui.nutrik.ChatScreen
 import kz.innotech.nutrimate.droid.l10n.AppCurrency
 import kz.innotech.nutrimate.droid.l10n.AppLang
 import kz.innotech.nutrimate.droid.l10n.L
 import kz.innotech.nutrimate.droid.l10n.Lp
 import kz.innotech.nutrimate.droid.l10n.Money
 import kz.innotech.nutrimate.droid.ui.LocalStore
+import kz.innotech.nutrimate.droid.ui.notify.NotifySettingsView
 import kz.innotech.nutrimate.droid.ui.theme.ActionItem
 import kz.innotech.nutrimate.droid.ui.theme.Detent
 import kz.innotech.nutrimate.droid.ui.theme.Emoji
@@ -79,7 +82,7 @@ import kz.innotech.nutrimate.droid.ui.theme.pressable
 import kz.innotech.nutrimate.droid.ui.theme.statusBarTop
 import kz.innotech.nutrimate.droid.ui.theme.swiftSpring
 
-/** Режим скриншотов: что открыть в профиле сразу (push = edit | medals | dislikes | memory) и прокрутка вниз. */
+/** Режим скриншотов: что открыть в профиле сразу (push = edit | medals | dislikes | memory | notify) и прокрутка вниз. */
 object ProfileShot {
     var push by mutableStateOf<String?>(null)
     var scrollBottom by mutableStateOf(false)
@@ -117,6 +120,7 @@ fun ProfileScreen() {
                 "medals" -> MedalsView(onBack = { back() })
                 "dislikes" -> DislikesView(onBack = { back() })
                 "memory" -> MemoryScreen(onBack = { back() })
+                "notify" -> NotifySettingsView(onBack = { back() })
                 else -> ProfileRoot { open(it) }
             }
         }
@@ -215,7 +219,17 @@ private fun ProfileRoot(open: (String) -> Unit) {
         }
         item(key = "nutrik") {
             SettingsGroup(L("Nutrik")) {
-                SettingsToggle(Pi.paw, Color(0xFF6D4C41), L("Nutrik reacts"), L("Runs in when you eat, cook, freeze or bin food"), store.data.nutrikBuddy) { v -> store.update { it.copy(nutrikBuddy = v) } }
+                SettingsRow(Sf.icon("bubble.left.and.bubble.right.fill"), Color(0xFF1E88E5), L("Chat with Nutrik")) { sheets.show { c -> ChatScreen(c) } }
+                RowDivider()
+                SettingsToggle(
+                    Sf.icon("sparkles"), Color(0xFF8E24AA), L("Smart Nutrik (online AI)"),
+                    // у Android-версии нет распознавания фото — подпись без него, чтобы не обещать лишнего
+                    if (NutrikAI.isConfigured) L("Free AI answers in chat. AI answers can be wrong. Sends only your name, fridge, today's kcal and the last messages.")
+                    else L("AI answers can be wrong. The AI server isn't connected yet — Nutrik answers offline for now."),
+                    store.data.smartNutrik,
+                ) { v -> store.update { it.copy(smartNutrik = v) } }
+                RowDivider()
+                SettingsToggle(Pi.paw,Color(0xFF6D4C41), L("Nutrik reacts"), L("Runs in when you eat, cook, freeze or bin food"), store.data.nutrikBuddy) { v -> store.update { it.copy(nutrikBuddy = v) } }
                 RowDivider()
                 SettingsRow(Pi.thumbDown, Color(0xFF757575), L("Skipped in recipes"), if (store.data.dislikes.isEmpty()) L("none") else "${store.data.dislikes.size}") { open("dislikes") }
                 RowDivider()
@@ -259,6 +273,11 @@ private fun ProfileRoot(open: (String) -> Unit) {
                     Text("${cur.symbol} ${cur.title}", style = T.subheadline.color(NM.secondary), maxLines = 1)
                     PiIcon(Pi.upDown, NM.tertiary, 15.dp)
                 }
+            }
+        }
+        item(key = "notifications") {
+            SettingsGroup(L("Notifications")) {
+                SettingsRow(Sf.icon("bell.badge.fill"), NM.badRed, L("Smart notifications"), if (store.data.notifications) L("on") else L("off")) { open("notify") }
             }
         }
         item(key = "data") {

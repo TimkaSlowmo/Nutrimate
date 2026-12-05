@@ -1,10 +1,5 @@
 package kz.innotech.nutrimate.droid.ui.onboarding
 
-import android.Manifest
-import android.app.NotificationManager
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -55,18 +50,17 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kz.innotech.nutrimate.droid.data.AppStore
 import kz.innotech.nutrimate.droid.data.FoodDB
 import kz.innotech.nutrimate.droid.data.Haptic
 import kz.innotech.nutrimate.droid.l10n.L
 import kz.innotech.nutrimate.droid.l10n.LK
 import kz.innotech.nutrimate.droid.ui.AppTab
 import kz.innotech.nutrimate.droid.ui.LocalStore
+import kz.innotech.nutrimate.droid.ui.notify.rememberNotificationSwitch
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikMood
 import kz.innotech.nutrimate.droid.ui.nutrik.NutrikView
 import kz.innotech.nutrimate.droid.ui.theme.Capsule
@@ -97,21 +91,6 @@ private val steps = listOf(
 
 private val EaseInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 
-/** Кнопка «Включить напоминания»: спрашивает разрешение и запоминает выбор. */
-@Composable
-private fun remindersRequest(store: AppStore): () -> Unit {
-    val context = LocalContext.current
-    fun finish(granted: Boolean) {
-        store.update { it.copy(notifications = granted, notifyAsked = true) }
-        store.say(if (granted) L("🔔 Nutrik will suggest what to cook at the right time") else L("Notifications are off in iPhone Settings"))
-    }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { finish(it) }
-    return {
-        val enabled = context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
-        if (enabled || Build.VERSION.SDK_INT < 33) finish(enabled) else launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
-    }
-}
-
 /**
  * Туториал: Нутрик проводит по всем вкладкам. Показывается один раз после регистрации
  * (повторить — Profile → «Replay tutorial»). Шаг сам переключает вкладку; таб-бар рисуется поверх затемнения.
@@ -126,7 +105,7 @@ fun TutorialOverlay(step: Int, onStep: (Int) -> Unit, tab: AppTab, onTab: (AppTa
     val isLast = index >= steps.lastIndex
     val appear = remember { Animatable(0f) }
     var talking by remember { mutableStateOf(true) }
-    val askReminders = remindersRequest(store)
+    val setNotifications = rememberNotificationSwitch()
     val goTab by rememberUpdatedState(onTab)
 
     LaunchedEffect(Unit) {
@@ -199,7 +178,7 @@ fun TutorialOverlay(step: Int, onStep: (Int) -> Unit, tab: AppTab, onTab: (AppTa
                     }
                 }
                 if (current.tab == AppTab.PROFILE && !store.data.notifications) {
-                    SoftButton(L("🔔 Turn on reminders"), onClick = askReminders)
+                    SoftButton(L("🔔 Turn on reminders")) { setNotifications(true) }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {

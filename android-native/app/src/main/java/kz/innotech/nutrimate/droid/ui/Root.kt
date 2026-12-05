@@ -74,6 +74,7 @@ import kz.innotech.nutrimate.droid.ui.nutrik.NutrikBuddy
 import kz.innotech.nutrimate.droid.ui.onboarding.OnboardingScreen
 import kz.innotech.nutrimate.droid.ui.onboarding.TutorialOverlay
 import kz.innotech.nutrimate.droid.ui.profile.ProfileScreen
+import kz.innotech.nutrimate.droid.ui.recipes.CookModeScreen
 import kz.innotech.nutrimate.droid.ui.recipes.RecipeDetailScreen
 import kz.innotech.nutrimate.droid.ui.recipes.RecipesScreen
 import kz.innotech.nutrimate.droid.ui.screens.FridgeScreen
@@ -164,6 +165,14 @@ private fun MainTabs(shot: ShotRoute) {
     val barBottom: Dp = max(navInset + 8.dp, 30.dp)
 
     LaunchedEffect(Unit) { if (shot.sheet != null) ShotSheets.open(shot, store, sheets) }
+    // «Готовить» в уведомлении — режим готовки этого рецепта листом поверх любого экрана
+    val cook = store.cookRequest
+    LaunchedEffect(cook) {
+        if (cook != null) {
+            sheets.show { c -> CookModeScreen(cook, inSheet = true, close = c) }
+            store.cookRequest = null
+        }
+    }
 
     CompositionLocalProvider(LocalNav provides nav, LocalBottomBarPadding provides barBottom + 70.dp) {
         Box(Modifier.fillMaxSize()) {

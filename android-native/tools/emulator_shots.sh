@@ -59,6 +59,7 @@ shot 03-search 6 --es tab search
 shot 04-recipes 7 --es tab recipes
 shot 05-profile 6 --es tab profile
 shot 06-body 7 --es sheet body
+shot 07-chat 7 --es sheet chat
 shot 08-eco 7 --es sheet eco
 shot 09-diary 7 --es sheet diary
 shot 10-shopping 7 --es sheet shopping
@@ -80,7 +81,9 @@ shot 25-item-open 7 --es sheet item --es item Kefir
 shot 26-plan 7 --es sheet plan
 shot 27-quickadd 10 --es sheet quickadd
 shot 29-quests 7 --es sheet quests
+shot 32-notify 7 --es tab profile --es push notify
 shot 33-memory 7 --es tab profile --es push memory
+shot 34-notify-ask 7 --es tab home --ez notifyAsk true
 shot 35-item-packs 7 --es sheet item --es item Rice --es place pantry
 shot 36-add-food 7 --es sheet addfood
 shot 37-nutrik 7 --es tab home --ez empty true
@@ -89,7 +92,9 @@ for LG in ru kk; do
   shot $LG-02-fridge 6 --es tab fridge --es lang $LG
   shot $LG-03-search 6 --es tab search --es lang $LG
   shot $LG-05-profile 6 --es tab profile --es lang $LG
+  shot $LG-32-notify 7 --es tab profile --es push notify --es lang $LG
   shot $LG-33-memory 7 --es tab profile --es push memory --es lang $LG
+  shot $LG-34-notify-ask 7 --es tab fridge --ez notifyAsk true --es lang $LG
   shot $LG-35-item-packs 7 --es sheet item --es item Rice --es place pantry --es lang $LG
   shot $LG-36-add-food 7 --es sheet addfood --es lang $LG
 done
@@ -99,6 +104,7 @@ shot ru-27-quickadd 10 --es sheet quickadd --es lang ru
 shot dark-01-home 7 --es tab home --ez dark true
 shot dark-02-fridge 6 --es tab fridge --ez dark true
 shot dark-03-search 6 --es tab search --ez dark true
+shot dark-32-notify 7 --es tab profile --es push notify --ez dark true
 shot dark-35-item-packs 7 --es sheet item --es item Rice --es place pantry --ez dark true
 
 # короткое видео: Home и переключение вкладок (как home.mp4 у iOS)

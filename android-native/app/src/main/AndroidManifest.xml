@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- онлайн-Нутрик (ИИ-чат); без сети чат отвечает офлайн -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- таймер режима готовки: уведомление в точное время даже с выключенным экраном -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -26,6 +28,8 @@
             </intent-filter>
         </activity>
         <receiver android:name=".ui.recipes.CookTimerReceiver" android:exported="false" />
+        <!-- кнопки умных уведомлений: «Через час», «Не сегодня», «В список» -->
+        <receiver android:name=".notify.NotifyActionReceiver" android:exported="false" />
         <!-- «Поделиться неделей»: отдаём картинку отчёта из кэша -->
         <provider
             android:name="androidx.core.content.FileProvider"
