@@ -43,7 +43,7 @@ class NutrikChatTest {
         return this
     }
 
-    private fun AppStore.say(text: String) = NutrikBrain.reply(text, this)
+    private fun AppStore.talk(text: String) = NutrikBrain.reply(text, this)
 
     private fun checkLocal(text: String) = assertTrue("локальная команда: $text", NutrikBrain.isLocalCommand(text))
 
@@ -56,7 +56,7 @@ class NutrikChatTest {
         for ((text, word) in cases) {
             checkLocal(text)
             val s = store()
-            val r = s.say(text)
+            val r = s.talk(text)
             assertEquals(text, 2, s.count("Eggs"))
             assertEquals(text, StorageKind.FRIDGE, s.data.pantry.first { it.name == "Eggs" }.storage)
             assertTrue(r.text, r.text.contains(word))
@@ -67,7 +67,7 @@ class NutrikChatTest {
         for (text in listOf("I ate a banana", "съел банан", "банан жедім")) {
             checkLocal(text)
             val s = store().with("Banana", 2)
-            s.say(text)
+            s.talk(text)
             assertEquals(text, 1, s.count("Banana"))
             assertEquals(text, 1, s.data.log.size)
             assertEquals(text, 1, s.data.stats.consumed)
@@ -78,7 +78,7 @@ class NutrikChatTest {
         for (text in listOf("threw away kefir", "выбросил кефир", "кефирді тастадым")) {
             checkLocal(text)
             val s = store().with("Kefir")
-            s.say(text)
+            s.talk(text)
             assertEquals(text, 0, s.count("Kefir"))
             assertEquals(text, 1, s.data.stats.wasted)
         }
@@ -88,7 +88,7 @@ class NutrikChatTest {
         for (text in listOf("freeze the chicken breast", "заморозь курицу", "тауық етін мұздат")) {
             checkLocal(text)
             val s = store().with("Chicken Breast")
-            s.say(text)
+            s.talk(text)
             assertEquals(text, StorageKind.FREEZER, s.data.pantry.single().storage)
         }
     }
@@ -97,7 +97,7 @@ class NutrikChatTest {
         for (text in listOf("add milk to shopping list", "добавь молоко в список покупок", "сүтті сатып алу тізіміне қос")) {
             checkLocal(text)
             val s = store()
-            s.say(text)
+            s.talk(text)
             assertEquals(text, listOf("Milk"), s.data.shopping)
             assertTrue(text, s.data.pantry.isEmpty())
         }
@@ -113,18 +113,18 @@ class NutrikChatTest {
             checkLocal(no)
             checkLocal(yes)
             val s = store()
-            s.say(no)
+            s.talk(no)
             assertEquals(no, listOf("onion"), s.data.dislikes)
-            s.say(yes)
+            s.talk(yes)
             assertTrue(yes, s.data.dislikes.isEmpty())
         }
     }
 
     @Test fun missingOrUnknownProductChangesNothing() {
         val s = store()
-        s.say("I ate a banana")
+        s.talk("I ate a banana")
         assertTrue(s.data.log.isEmpty())
-        val r = s.say("add 3 zzzqx to fridge")
+        val r = s.talk("add 3 zzzqx to fridge")
         assertTrue(s.data.pantry.isEmpty())
         assertTrue(r.text, r.text.contains("didn't change anything"))
     }
