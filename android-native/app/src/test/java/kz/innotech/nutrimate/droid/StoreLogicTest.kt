@@ -72,7 +72,8 @@ class StoreLogicTest {
         assertEquals(listOf("Milk"), old.shopping)
         val dir = File.createTempFile("nutrimate", "").apply { delete(); mkdirs() }
         val file = File(dir, "nutrimate.json").apply { writeText("{broken") }
-        assertEquals(AppData(), Repository(file).load())
+        val fresh = Repository(file).load()
+        assertEquals(AppData(deviceId = fresh.deviceId), fresh)
         assertTrue("копия битого файла", dir.listFiles()!!.any { it.name.contains(".broken-") })
     }
 }
