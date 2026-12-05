@@ -14,6 +14,8 @@ A() { timeout 120 adb "$@"; }
 FAIL=0
 
 A wait-for-device
+# системные окна «Pixel Launcher isn't responding» на медленном эмуляторе закрывают снимки; ANR нашего приложения ловим по logcat ниже
+A shell settings put global hide_error_dialogs 1 || true
 # экран как у iPhone 16 Pro Max: 440×956 dp (пиксели вдвое меньше трёхкратных — программной отрисовке легче)
 A shell wm size 880x1912
 A shell wm density 320
@@ -41,6 +43,7 @@ shot() { # имя, ожидание, extras для am start
   A shell am force-stop $PKG
   A shell am start -W -n "$ACT" --ez uiShot true "$@" >/dev/null
   sleep "$wait"
+  A shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
   if ! alive; then echo "::error::приложение не живо на экране $name"; FAIL=1; fi
   timeout 60 adb exec-out screencap -p > "$RAW/shot.png"
   if [ "$(stat -c %s "$RAW/shot.png")" -gt 1000 ]; then cp "$RAW/shot.png" "$OUT/$name.png"
