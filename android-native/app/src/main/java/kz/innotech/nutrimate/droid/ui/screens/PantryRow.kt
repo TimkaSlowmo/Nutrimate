@@ -34,14 +34,17 @@ fun PantryRow(item: PantryGroup, modifier: Modifier = Modifier) {
         EmojiBadge(item.emoji, item.name)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(N(item.name), style = T.body.semibold().color(NM.burgundy), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                val unit = item.packInfo.unit
-                if (item.qty > 1 || (unit != UnitKind.PIECE && unit != UnitKind.BUNCH)) {
-                    Box(Modifier.background(NM.brand, Capsule).padding(horizontal = 7.dp, vertical = 1.dp)) {
-                        Text(item.amountText, style = T.caption.bold().color(NM.cream).copy(fontFeatureSettings = "tnum"), maxLines = 1, softWrap = false)
+                // название и количество слева, значок места — у правого края (Spacer() в iOS)
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(N(item.name), style = T.body.semibold().color(NM.burgundy), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    val unit = item.packInfo.unit
+                    if (item.qty > 1 || (unit != UnitKind.PIECE && unit != UnitKind.BUNCH)) {
+                        Box(Modifier.background(NM.brand, Capsule).padding(horizontal = 7.dp, vertical = 1.dp)) {
+                            Text(item.amountText, style = T.caption.bold().color(NM.cream).copy(fontFeatureSettings = "tnum"), maxLines = 1, softWrap = false)
+                        }
                     }
                 }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { Text(item.storage.emoji, style = T.caption) }
+                Text(item.storage.emoji, style = T.caption)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(item.status, style = T.caption.semibold().color(NM.freshness(item.daysLeft)), maxLines = 1)

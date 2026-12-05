@@ -8,24 +8,31 @@ object FoodMatch {
 
     fun words(t: String): List<String> = t.split(notWord).filter { it.isNotEmpty() }
 
-    private var sortedFor: FoodDB? = null
-    private var sorted: List<Pair<Food, String>> = emptyList()
+    /** Подготовленные названия: разбивать 1960 продуктов регулярками на каждую строку списка слишком долго. */
+    private class Translation(val text: String, val stem: String?)
+    private class Entry(val food: Food, val name: String, val nameWords: List<String>, val translations: List<Translation>)
+    private class Index(val db: FoodDB) {
+        val entries: List<Entry> = db.foods.map { f ->
+            val name = f.name.lowercase()
+            val tr = listOfNotNull(f.ru, f.kk).map { it.lowercase() }.filter { it.length >= 3 }
+                .map { Translation(it, if (it.length >= 5 && words(it).size == 1) it.dropLast(2) else null) }
+            Entry(f, name, name.split(" "), tr)
+        }
+        val byLength: List<Entry> = entries.sortedByDescending { it.name.length }
+    }
+
+    private var cached: Index? = null
 
     @Synchronized
-    private fun byLength(db: FoodDB): List<Pair<Food, String>> {
-        if (sortedFor !== db) {
-            sorted = db.foods.sortedByDescending { it.name.length }.map { it to it.name.lowercase() }
-            sortedFor = db
-        }
-        return sorted
-    }
+    private fun index(db: FoodDB): Index = cached?.takeIf { it.db === db } ?: Index(db).also { cached = it }
 
     /** Продукты из базы, упомянутые в сообщении: сначала самые длинные совпадения названий. */
     fun mentioned(t: String, db: FoodDB): List<Food> {
         val exact = mutableListOf<Food>()
-        for ((f, n) in byLength(db)) {
-            if (t.contains(n) && exact.none { it.name.lowercase().contains(n) }) {
-                exact.add(f)
+        val idx = index(db)
+        for (e in idx.byLength) {
+            if (t.contains(e.name) && exact.none { it.name.lowercase().contains(e.name) }) {
+                exact.add(e.food)
                 if (exact.size == 3) break
             }
         }
@@ -41,8 +48,8 @@ object FoodMatch {
         }
         val soft = mutableListOf<Food>()
         for (stem in stems) {
-            val found = db.foods.firstOrNull { it.name.lowercase() == stem }
-                ?: db.foods.filter { f -> f.name.lowercase().split(" ").any { it.startsWith(stem) } }.minByOrNull { it.name.length }
+            val found = idx.entries.firstOrNull { it.name == stem }?.food
+                ?: idx.entries.filter { e -> e.nameWords.any { it.startsWith(stem) } }.minByOrNull { it.name.length }?.food
             if (found != null && found !in soft) soft.add(found)
             if (soft.size == 3) break
         }
@@ -91,16 +98,12 @@ object FoodMatch {
     fun translatedFoods(t: String, db: FoodDB): List<Food> {
         val ws = words(t)
         val hits = mutableListOf<Pair<Food, Int>>()
-        for (f in db.foods) {
-            for (raw in listOfNotNull(f.ru, f.kk)) {
-                val tr = raw.lowercase()
-                if (tr.length < 3) continue
-                if (t.contains(tr)) { hits.add(f to tr.length + 10); break }
+        for (e in index(db).entries) {
+            for (tr in e.translations) {
+                if (t.contains(tr.text)) { hits.add(e.food to tr.text.length + 10); break }
                 // одно слово: «помидоры» ↔ «помидор» — общая основа (без 1–2 последних букв)
-                if (tr.length >= 5 && words(tr).size == 1) {
-                    val stem = tr.dropLast(2)
-                    if (ws.any { it.startsWith(stem) && it.length <= tr.length + 3 }) { hits.add(f to stem.length); break }
-                }
+                val stem = tr.stem ?: continue
+                if (ws.any { it.startsWith(stem) && it.length <= tr.text.length + 3 }) { hits.add(e.food to stem.length); break }
             }
         }
         return hits.sortedByDescending { it.second }.map { it.first }.distinct().take(3)

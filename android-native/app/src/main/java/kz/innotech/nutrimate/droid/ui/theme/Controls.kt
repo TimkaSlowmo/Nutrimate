@@ -95,9 +95,9 @@ fun Stepper(label: String, value: Int, range: IntRange, step: Int = 1, modifier:
 
 /** Toggle как в iOS (51×31). */
 @Composable
-fun IosSwitch(checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+fun IosSwitch(checked: Boolean, modifier: Modifier = Modifier, tint: Color = NM.burgundy, onChange: (Boolean) -> Unit) {
     val haptics = LocalHaptics.current
-    val bg by animateColorAsState(if (checked) NM.burgundy else if (NM.dark) Color(0x52787880) else Color(0x29787880), label = "sw")
+    val bg by animateColorAsState(if (checked) tint else if (NM.dark) Color(0x52787880) else Color(0x29787880), label = "sw")
     val x by animateDpAsState(if (checked) 22.dp else 2.dp, swiftSpring(0.3, 0.75, Dp(0.5f)), label = "knob")
     Box(modifier.size(51.dp, 31.dp).clip(Capsule).background(bg).pointerInput(checked) { detectTapGestures { haptics.play(Haptic.LIGHT); onChange(!checked) } }) {
         Box(Modifier.offset(x = x, y = 2.dp).size(27.dp).softShadow(CircleShape, Color.Black.copy(alpha = 0.18f), 4.dp, 3.dp).background(Color.White, CircleShape))
@@ -161,7 +161,7 @@ fun PlainField(
 /** Секция Form / List(.insetGrouped): белый блок со скруглением и разделителями. */
 @Composable
 fun FormSection(modifier: Modifier = Modifier, header: String? = null, footer: String? = null, fill: Color = NM.cell, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth()) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 4.dp)) { // inset grouped на iPhone Pro Max — 20 pt от края
         if (header != null) Text(header.uppercase(), style = T.footnote.color(NM.secondary), modifier = Modifier.padding(start = 16.dp, bottom = 7.dp))
         Column(Modifier.fillMaxWidth().clip(rounded(11.dp)).background(fill), content = content)
         if (footer != null) Text(footer, style = T.caption.color(NM.secondary), modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 7.dp))

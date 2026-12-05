@@ -78,7 +78,7 @@ shot 23-recipe-serves 7 --es sheet recipe --ei serves 3
 shot 24-cook-leftovers 8 --es sheet cook --ei cookPage 99 --ei serves 4
 shot 25-item-open 7 --es sheet item --es item Kefir
 shot 26-plan 7 --es sheet plan
-shot 27-quickadd 7 --es sheet quickadd
+shot 27-quickadd 10 --es sheet quickadd
 shot 29-quests 7 --es sheet quests
 shot 33-memory 7 --es tab profile --es push memory
 shot 35-item-packs 7 --es sheet item --es item Rice --es place pantry
@@ -95,7 +95,7 @@ for LG in ru kk; do
 done
 shot ru-04-recipes 7 --es tab recipes --es lang ru
 shot ru-11-tutorial 8 --ez tutorial true --es lang ru
-shot ru-27-quickadd 7 --es sheet quickadd --es lang ru
+shot ru-27-quickadd 10 --es sheet quickadd --es lang ru
 shot dark-01-home 7 --es tab home --ez dark true
 shot dark-02-fridge 6 --es tab fridge --ez dark true
 shot dark-03-search 6 --es tab search --ez dark true

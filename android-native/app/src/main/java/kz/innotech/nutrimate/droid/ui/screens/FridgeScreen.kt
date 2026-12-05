@@ -59,14 +59,14 @@ fun FridgeScreen() {
     val items = all.filter { filter == null || it.storage == filter }
 
     LargeTitleScreen(
-        L("My Fridge"), spacing = 0.dp,
+        L("My Fridge"), spacing = 0.dp, horizontal = 20.dp,
         actions = {
             BarIcon("doc.text.viewfinder", description = L("Add a list or receipt")) { sheets.show { c -> ListAddSheet(c) } }
             BarIcon("plus.circle.fill", 28.dp, description = L("Add products")) { nav.tab(AppTab.SEARCH) }
         },
     ) {
         item(key = "chips") {
-            Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 22.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 22.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(L("All · {0}", all.size), filter == null) { filter = null }
                 for (s in StorageKind.entries) FilterChip("${s.emoji} ${L(s.key)} · ${all.count { it.storage == s }}", filter == s) { filter = s }
             }
@@ -93,7 +93,7 @@ fun FridgeScreen() {
                 Column(Modifier.animateItem().clip(shape)) {
                     FridgeRow(g, sheets)
                     if (i != items.lastIndex) Box(Modifier.fillMaxWidth().background(NM.glassFill)) {
-                        Box(Modifier.padding(start = 72.dp).fillMaxWidth().height(0.5.dp).background(NM.separator))
+                        Box(Modifier.padding(start = 76.dp, end = 20.dp).fillMaxWidth().height(0.5.dp).background(NM.separator))
                     }
                 }
             }
@@ -130,7 +130,7 @@ private fun FridgeRow(g: PantryGroup, sheets: SheetController) {
                 onLongClick = {
                     sheets.menu(g.title, listOf(ActionItem(L("Delete"), true, "trash") { store.delete(id) }, ActionItem(L("Bin"), icon = "trash.slash") { bin() }))
                 },
-            ) { sheets.show { close -> ItemSheet(g.id, close) } }.padding(horizontal = 16.dp, vertical = 7.dp),
+            ) { sheets.show { close -> ItemSheet(g.id, close) } }.padding(horizontal = 20.dp, vertical = 7.dp),
         ) { PantryRow(g) }
     }
 }

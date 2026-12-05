@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kz.innotech.nutrimate.droid.R
 import kotlin.math.PI
@@ -74,6 +75,8 @@ object T {
     fun style(size: Float, line: Float, weight: FontWeight = FontWeight.Normal, family: FontFamily = Serif, color: Color = NM.primary) =
         TextStyle(
             fontFamily = family, fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, color = color,
+            // New York (serif в iOS) чуть шире Source Serif — добираем разрядкой, чтобы строки переносились так же
+            letterSpacing = if (family == Serif) 0.02.em else TextUnit.Unspecified,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         )
 

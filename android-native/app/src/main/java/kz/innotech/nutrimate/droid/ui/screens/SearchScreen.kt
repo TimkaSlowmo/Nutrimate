@@ -138,7 +138,7 @@ fun SearchScreen(initialQuery: String = "", close: (() -> Unit)? = null) {
             item(key = "grid") {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val columns = maxOf(1, ((maxWidth + 10.dp) / 110.dp).toInt())
-                    val cell = (maxWidth - 10.dp * (columns - 1)) / columns
+                    val cell = (maxWidth - 10.dp * (columns - 1)) / columns - 0.5.dp // запас на округление пикселей, иначе колонка переносится
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = columns) {
                         for (c in store.db.categories) {
                             Column(

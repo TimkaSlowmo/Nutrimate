@@ -270,7 +270,7 @@ private fun LanguagePicker(current: AppLang, onPick: (AppLang) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Emoji(lang.flag, 34.dp)
+                Emoji(lang.flag, 28.dp)
                 Text(lang.native, style = T.title3.semibold().color(NM.burgundy), modifier = Modifier.weight(1f))
                 SfIcon(if (on) "checkmark.circle.fill" else "circle", if (on) NM.burgundy else NM.burgundy.copy(alpha = 0.3f), 25.dp)
             }
@@ -331,7 +331,7 @@ private fun ActivityGoal(p: Profile, activity: Int, goal: Int, target: Int, onAc
                             .togetherWith(slideOutVertically(swiftSpring(0.4, 0.9)) { -it * up / 2 } + fadeOut())
                     },
                     label = "target",
-                ) { kcal -> Text(L("{0} kcal", kcal), style = T.style(30f, 36f, FontWeight.Bold, Sans, NM.burgundy)) }
+                ) { kcal -> Text(L("{0} kcal", kcal), style = T.style(30f, 36f, FontWeight.Bold, color = NM.burgundy)) }
             }
             Box(Modifier.background(bmiColor(p.bmiCategory).copy(alpha = 0.18f), Capsule).padding(horizontal = 10.dp, vertical = 5.dp)) {
                 Text(L("BMI {0}", String.format(Locale.US, "%.1f", p.bmi)), style = T.caption.bold().color(NM.burgundy))

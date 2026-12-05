@@ -52,7 +52,7 @@ fun BarIcon(name: String, size: Dp = 24.dp, description: String? = null, onClick
 @Composable
 fun BarText(text: String, bold: Boolean = false, onClick: () -> Unit) {
     Box(Modifier.pressable(1f, onClick = onClick).padding(horizontal = 4.dp, vertical = 10.dp)) {
-        Text(text, style = T.style(17f, 22f, if (bold) FontWeight.SemiBold else FontWeight.Normal, Sans, NM.burgundy), maxLines = 1)
+        Text(text, style = T.style(17f, 22f, if (bold) FontWeight.SemiBold else FontWeight.Normal, color = NM.burgundy), maxLines = 1)
     }
 }
 
@@ -76,7 +76,6 @@ fun LargeTitleScreen(
 ) {
     val top = if (inSheet) 10.dp else statusBarTop()
     val barHeight = 44.dp
-    val hasBar = leading != null || actions != null
     val density = LocalDensity.current
     val threshold = with(density) { 40.dp.toPx() }
     val collapsed by remember { derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > threshold } }
@@ -85,13 +84,13 @@ fun LargeTitleScreen(
         background()
         LazyColumn(
             Modifier.fillMaxSize(), state = state,
-            contentPadding = PaddingValues(start = horizontal, end = horizontal, top = top + if (hasBar || inSheet) barHeight else 4.dp, bottom = LocalBottomBarPadding.current + 20.dp),
+            contentPadding = PaddingValues(start = horizontal, end = horizontal, top = top + barHeight, bottom = LocalBottomBarPadding.current + 20.dp),
             verticalArrangement = Arrangement.spacedBy(spacing),
         ) {
             item(key = "large-title") {
                 Text(
                     title, style = T.style(34f, 41f, FontWeight.Bold, Sans), maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = if (horizontal < 16.dp) 16.dp - horizontal else 0.dp).padding(top = 4.dp),
+                    modifier = Modifier.padding(horizontal = if (horizontal < 20.dp) 20.dp - horizontal else 0.dp).padding(top = 4.dp),
                 )
             }
             content()

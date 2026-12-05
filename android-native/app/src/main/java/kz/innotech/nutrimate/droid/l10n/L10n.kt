@@ -130,7 +130,7 @@ object L10n {
 
 /** Перевод строки интерфейса. Ключ — английский текст; `{0}`, `{1}`… — подстановки. */
 fun L(key: String, vararg args: Any?): String {
-    var s = L10n.raw(key)
+    var s = L10n.raw(key).replace("⏱ ", "⏱\uFE0F ") // иначе Android рисует часы чёрным значком, а не эмодзи
     args.forEachIndexed { i, a -> s = s.replace("{$i}", a.toString()) }
     return s
 }

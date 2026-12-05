@@ -161,7 +161,7 @@ fun LeftoversToggle(recipe: Recipe, portions: Int, on: Boolean, onChange: (Boole
                 Text(L("🥡 Put {0} in the fridge", Lp(maxOf(1, left), "leftover portion|leftover portions")), style = T.subheadline.semibold().color(NM.burgundy))
                 Text(L("Eat within 3 days — Nutrik will remind you"), style = T.caption.color(NM.secondary))
             }
-            IosSwitch(on, onChange = onChange)
+            IosSwitch(on, tint = NM.freshGreen, onChange = onChange)
         }
     }
 }

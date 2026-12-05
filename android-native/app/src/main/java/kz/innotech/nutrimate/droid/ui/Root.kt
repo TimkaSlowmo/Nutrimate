@@ -275,7 +275,7 @@ fun GlassTabBar(selection: AppTab, backdrop: kz.innotech.nutrimate.droid.ui.them
                         Spacer(Modifier.height(3.dp))
                     }
                     FitText(
-                        t.title, T.style(11f, 13f, if (t == AppTab.SEARCH) FontWeight.Bold else FontWeight.SemiBold, color = tint),
+                        t.title, T.style(12f, 14f, FontWeight.Bold, color = tint),
                         Modifier.padding(horizontal = 4.dp), minScale = 0.6f, textAlign = TextAlign.Center,
                     )
                 }
